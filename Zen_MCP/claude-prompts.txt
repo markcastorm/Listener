@@ -1,0 +1,413 @@
+═══════════════════════════════════════════════════════════════
+ CLAUDE CODE - ZEN MCP MODEL SELECTION PROMPT TEMPLATES
+═══════════════════════════════════════════════════════════════
+
+📋 COPY-PASTE THESE PROMPTS TO SAVE CLAUDE TOKENS!
+
+-------------------------------------------------------------------
+🎯 TEMPLATE 1: AUTO-SELECT (Smart Routing)
+-------------------------------------------------------------------
+
+Claude, I have a model selection CSV at:
+C:\Users\casto\Documents\zen-models\Zen-Models-Updated.csv
+
+Please analyze it and use Zen MCP to route this task to the optimal FREE model:
+
+[PASTE YOUR TASK HERE]
+
+
+-------------------------------------------------------------------
+🔧 TEMPLATE 2: CODE GENERATION
+-------------------------------------------------------------------
+
+Check Zen-Models-Updated.csv and use the best code-gen model via Zen MCP:
+
+Task: [DESCRIBE CODE YOU NEED]
+
+Requirements:
+- Clean, well-documented code
+- Include edge cases
+- Add test examples if applicable
+
+
+-------------------------------------------------------------------
+🏗️ TEMPLATE 3: ARCHITECTURE ANALYSIS
+-------------------------------------------------------------------
+
+Using Zen-Models-Updated.csv, select the best architecture model via Zen MCP to analyze:
+
+[DESCRIBE YOUR ARCHITECTURE / PASTE DESIGN / ATTACH DIAGRAM]
+
+Focus on:
+- Scalability
+- Trade-offs
+- Best practices
+- Security considerations
+
+
+-------------------------------------------------------------------
+🧠 TEMPLATE 4: REASONING / LOGIC PROBLEM
+-------------------------------------------------------------------
+
+Per Zen-Models-Updated.csv, use the best reasoning model via Zen MCP to solve:
+
+Problem: [DESCRIBE LOGIC PUZZLE OR COMPLEX REASONING TASK]
+
+Provide:
+- Step-by-step reasoning
+- Edge cases
+- Alternative approaches
+
+
+-------------------------------------------------------------------
+📊 TEMPLATE 5: API / TECHNICAL COMPARISON
+-------------------------------------------------------------------
+
+Reference Zen-Models-Updated.csv and use optimal model via Zen MCP to compare:
+
+[TECHNOLOGY A] vs [TECHNOLOGY B]
+
+Include:
+- Key differences
+- Use cases for each
+- Trade-offs
+- Performance implications
+
+
+-------------------------------------------------------------------
+🎓 TEMPLATE 6: EDUCATIONAL EXPLANATION
+-------------------------------------------------------------------
+
+Check Zen-Models-Updated.csv for best educational model via Zen MCP to explain:
+
+Topic: [CONCEPT YOU WANT TO LEARN]
+
+Include:
+- Clear examples
+- Code samples if applicable
+- Common pitfalls
+- Best practices
+
+
+-------------------------------------------------------------------
+👁️ TEMPLATE 7: VISION / DIAGRAM ANALYSIS
+-------------------------------------------------------------------
+
+Using Zen-Models-Updated.csv, route to vision-capable model via Zen MCP:
+
+Analyze this [screenshot/diagram/image]:
+[ATTACH IMAGE OR DESCRIBE]
+
+Focus on:
+- Key components
+- Architecture patterns
+- Potential improvements
+- Security considerations
+
+
+-------------------------------------------------------------------
+⚡ TEMPLATE 8: QUICK REFACTOR
+-------------------------------------------------------------------
+
+Per Zen-Models-Updated.csv, use fastest model via Zen MCP for quick refactor:
+
+```[LANGUAGE]
+[PASTE CODE HERE]
+```
+
+Make it:
+- More readable
+- More maintainable
+- Follow best practices
+
+
+-------------------------------------------------------------------
+💎 TEMPLATE 9: PREMIUM ANALYSIS (Gemini Pro)
+-------------------------------------------------------------------
+
+Use zen_clink with Gemini Pro (as recommended in Zen-Models-Updated.csv) for:
+
+[COMPLEX ANALYSIS TASK]
+
+Requirements:
+- Comprehensive analysis
+- Multiple perspectives
+- Structured response
+- Detailed examples
+
+
+-------------------------------------------------------------------
+🔄 TEMPLATE 10: MULTI-STEP WITH MIXED MODELS
+-------------------------------------------------------------------
+
+Using Zen-Models-Updated.csv, intelligently route these tasks:
+
+Step 1: [CODE GENERATION TASK]
+→ Use best code-gen model
+
+Step 2: [ANALYSIS TASK]
+→ Use best analysis model
+
+Step 3: [ARCHITECTURE DECISION]
+→ Use best architecture model
+
+Step 4: [DOCUMENTATION]
+→ Use best educational model
+
+
+-------------------------------------------------------------------
+💰 TEMPLATE 11: COST OPTIMIZATION CHECK
+-------------------------------------------------------------------
+
+Before you (Claude) spend tokens on this, check Zen-Models-Updated.csv
+to see if a FREE model via Zen MCP can handle it:
+
+Task: [YOUR TASK]
+
+If a free model can do it at 9/10+ quality, route via Zen.
+If it requires Claude-level reasoning, then proceed.
+
+
+-------------------------------------------------------------------
+🔍 TEMPLATE 12: SQL / DATABASE
+-------------------------------------------------------------------
+
+Check Zen-Models-Updated.csv for SQL-capable model via Zen MCP:
+
+Database: [MySQL/PostgreSQL/etc]
+Task: [DESCRIBE SQL QUERY NEEDED]
+
+Include:
+- Optimized query
+- Indexes if needed
+- Explanation of logic
+
+
+-------------------------------------------------------------------
+🎨 TEMPLATE 13: DESIGN PATTERNS
+-------------------------------------------------------------------
+
+Per Zen-Models-Updated.csv, use best principles model via Zen MCP to explain:
+
+Design Pattern: [PATTERN NAME]
+
+Include:
+- When to use it
+- Implementation example
+- Pros and cons
+- Real-world use cases
+
+
+-------------------------------------------------------------------
+🐛 TEMPLATE 14: DEBUG / ERROR ANALYSIS
+-------------------------------------------------------------------
+
+Using Zen-Models-Updated.csv, route to best debugging model via Zen MCP:
+
+Error/Bug:
+```
+[PASTE ERROR MESSAGE OR BUGGY CODE]
+```
+
+Context: [DESCRIBE WHAT YOU WERE TRYING TO DO]
+
+Need:
+- Root cause analysis
+- Fix with explanation
+- Prevention tips
+
+
+-------------------------------------------------------------------
+📈 TEMPLATE 15: PERFORMANCE OPTIMIZATION
+-------------------------------------------------------------------
+
+Check Zen-Models-Updated.csv for best optimization model via Zen MCP:
+
+Current Code:
+```[LANGUAGE]
+[PASTE CODE]
+```
+
+Bottleneck: [DESCRIBE PERFORMANCE ISSUE]
+
+Need:
+- Optimized version
+- Complexity analysis
+- Trade-offs explained
+
+
+-------------------------------------------------------------------
+🔐 TEMPLATE 16: SECURITY REVIEW
+-------------------------------------------------------------------
+
+Per Zen-Models-Updated.csv, use best analysis model via Zen MCP for security review:
+
+Code/System: [DESCRIBE OR PASTE]
+
+Review for:
+- Common vulnerabilities
+- Best practices violations
+- Suggested fixes
+- Security patterns
+
+
+═══════════════════════════════════════════════════════════════
+ QUICK COMMANDS (One-Liners)
+═══════════════════════════════════════════════════════════════
+
+# Code Gen
+"CSV → Zen → implement [FEATURE]"
+
+# Architecture
+"CSV → Zen → analyze architecture: [DESCRIPTION]"
+
+# Refactor
+"CSV → fastest model → refactor: [CODE]"
+
+# Explain
+"CSV → education model → explain: [CONCEPT]"
+
+# Compare
+"CSV → comparison model → [X] vs [Y]"
+
+# Vision
+"CSV → vision model → analyze: [IMAGE/DIAGRAM]"
+
+# Premium
+"CSV → zen_clink Gemini Pro → deep analysis: [TASK]"
+
+# SQL
+"CSV → SQL model → query for: [REQUIREMENT]"
+
+# Debug
+"CSV → debug model → fix: [ERROR]"
+
+# Optimize
+"CSV → fastest 10/10 → optimize: [CODE]"
+
+
+═══════════════════════════════════════════════════════════════
+ DECISION SHORTCUTS
+═══════════════════════════════════════════════════════════════
+
+NEED SPEED + QUALITY (10/10, Fast)?
+→ Use: qwen/qwen-2.5-coder-32b-instruct
+
+NEED BEST QUALITY (10/10)?
+→ Code: deepseek/deepseek-r1 or qwen/qwen-2.5-coder-32b-instruct
+→ Architecture: qwen/qwen-2.5-72b-instruct
+→ Vision: qwen/qwen2.5-vl-32b-instruct
+→ Analysis: Gemini Pro via zen_clink
+
+NEED PRACTICAL PRODUCTION CODE (9/10, Fast)?
+→ Use: deepseek/deepseek-chat-v3.1
+
+NEED ARCHITECTURE REVIEW (with diagram)?
+→ Use: qwen/qwen2.5-vl-32b-instruct (gives 20+ point checklists!)
+
+NEED CONCISE COMPARISON?
+→ Use: nousresearch/hermes-3-llama-3.1-405b
+
+NEED FORMAL LOGIC?
+→ Use: deepseek/deepseek-r1-distill-llama-70b
+
+NEED EDUCATIONAL EXPLANATION?
+→ Theory: google/gemma-3-27b-it
+→ Principles: mistralai/mistral-nemo
+
+
+═══════════════════════════════════════════════════════════════
+ COMBO STRATEGIES (Maximum Token Savings)
+═══════════════════════════════════════════════════════════════
+
+Strategy 1: "Tier System"
+├─ Simple tasks → Fast free models (deepseek-chat-v3.1)
+├─ Medium tasks → 9/10 free models (qwen-coder, mistral-nemo)
+├─ Complex tasks → 10/10 free models (deepseek-r1, qwen-2.5-72b)
+└─ Premium tasks → Gemini Pro via zen_clink
+
+Strategy 2: "Parallel Processing"
+Run multiple free models in parallel for:
+- Different perspectives on same problem
+- Cross-validation of solutions
+- Comprehensive coverage of edge cases
+
+Strategy 3: "Free First, Claude Later"
+1. Try free model via Zen MCP first
+2. If output is 9/10+, use it
+3. Only use Claude if free models can't handle it
+
+Strategy 4: "Specialized Routing"
+- Code → qwen-2.5-coder-32b-instruct
+- Architecture → qwen-2.5-72b-instruct
+- Vision → qwen2.5-vl-32b-instruct
+- Logic → deepseek-r1-distill-llama-70b
+- Analysis → Gemini Pro via clink
+- Quick fixes → deepseek-chat-v3.1
+
+
+═══════════════════════════════════════════════════════════════
+ EXAMPLE WORKFLOWS
+═══════════════════════════════════════════════════════════════
+
+WORKFLOW 1: Building a New Feature
+┌─────────────────────────────────────────────────────┐
+│ 1. Architecture Design                              │
+│    → qwen-2.5-72b-instruct via Zen                 │
+│                                                     │
+│ 2. Code Implementation                             │
+│    → qwen-2.5-coder-32b-instruct via Zen          │
+│                                                     │
+│ 3. Code Review                                     │
+│    → meta-llama-3.3-70b-instruct via Zen          │
+│                                                     │
+│ 4. Documentation                                   │
+│    → mistralai/mistral-nemo via Zen               │
+│                                                     │
+│ 5. Final Polish (if needed)                       │
+│    → Claude (you)                                  │
+└─────────────────────────────────────────────────────┘
+
+WORKFLOW 2: Debugging Complex Issue
+┌─────────────────────────────────────────────────────┐
+│ 1. Initial Analysis                                │
+│    → meta-llama-3.3-70b-instruct via Zen          │
+│                                                     │
+│ 2. Deep Reasoning (if needed)                     │
+│    → deepseek-r1 via Zen                          │
+│                                                     │
+│ 3. Fix Implementation                              │
+│    → deepseek-chat-v3.1 via Zen                   │
+│                                                     │
+│ 4. Validation & Testing                           │
+│    → Claude (you) or qwen-coder via Zen           │
+└─────────────────────────────────────────────────────┘
+
+WORKFLOW 3: System Design Review
+┌─────────────────────────────────────────────────────┐
+│ 1. Diagram Analysis (if have diagram)             │
+│    → qwen2.5-vl-32b-instruct via Zen              │
+│                                                     │
+│ 2. Architecture Trade-offs                        │
+│    → qwen-2.5-72b-instruct via Zen                │
+│                                                     │
+│ 3. Deep Comprehensive Analysis                     │
+│    → Gemini Pro via zen_clink                     │
+│                                                     │
+│ 4. Final Recommendations                           │
+│    → Claude (you)                                  │
+└─────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════
+ REMEMBER
+═══════════════════════════════════════════════════════════════
+
+✅ Always reference: Zen-Models-Updated.csv
+✅ 14 tested FREE models available
+✅ Average quality: 9.2/10
+✅ Vision models can handle diagrams AND text
+✅ Gemini Pro via zen_clink for premium analysis
+✅ Save Claude tokens for truly complex orchestration
+
+═══════════════════════════════════════════════════════════════

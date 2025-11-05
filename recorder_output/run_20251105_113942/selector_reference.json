@@ -1,0 +1,35 @@
+[
+  {
+    "timestamp": "2025-11-05T11:39:55.569463",
+    "event_type": "page_load",
+    "element_tag": "page",
+    "element_text": "",
+    "recommended_selectors": {
+      "id": null,
+      "css_selector": null,
+      "xpath_relative": null,
+      "name": null,
+      "class": null
+    },
+    "location": {},
+    "url": "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html"
+  },
+  {
+    "timestamp": "2025-11-05T11:40:04.626856",
+    "event_type": "click",
+    "element_tag": "a",
+    "element_text": "Aste dell'anno corrente al 31.10.2025ZIP 40 KB",
+    "recommended_selectors": {
+      "id": null,
+      "css_selector": "a.accordion-link.accordion-link-pdf",
+      "xpath_relative": "//a[contains(@class,'accordion-link') and contains(@class,'accordion-link-pdf') and contains(text(),'Aste dell'anno corrente al 31.')]",
+      "name": null,
+      "class": ".accordion-link.accordion-link-pdf"
+    },
+    "location": {
+      "x": 312,
+      "y": 674
+    },
+    "url": "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh"
+  }
+]

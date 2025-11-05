@@ -1,0 +1,108 @@
+# Web Interaction Recorder - .gitignore
+
+# Recorder Output (keep structure, ignore content)
+recorder_output/*/logs/*.json
+recorder_output/*/reports/*
+recorder_output/*/artifacts/**/*
+recorder_output/*/generated_scripts/*.py
+!recorder_output/README.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Selenium
+*.log
+geckodriver.log
+chromedriver.log
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Documentation builds
+docs/_build/
+site/
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Sensitive data
+*.env
+.env.local
+credentials.json
+secrets.json
+config_local.py
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Zen MCP (keep CSV for reference)
+Zen_MCP/*.json
+!Zen_MCP/Zen-Models-Updated.csv
+
+# Downloads folder content (keep folder structure)
+**/downloads/*.zip
+**/downloads/*.pdf
+**/downloads/*.xlsx
+**/downloads/*.csv
+**/downloads/*.txt
+
+# Screenshots (too large for git)
+**/screenshots/*.png
+**/screenshots/*.jpg
+
+# HTML snapshots (too large for git)
+**/html_snapshots/*.html
+
+# Logs
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3

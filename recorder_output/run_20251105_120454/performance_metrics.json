@@ -1,0 +1,991 @@
+{
+  "timestamp": "2025-11-05T12:05:08.475908",
+  "url": "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html",
+  "navigation_timing": {
+    "connectEnd": 1762333502528,
+    "connectStart": 1762333502150,
+    "domComplete": 1762333506471,
+    "domContentLoadedEventEnd": 1762333504766,
+    "domContentLoadedEventStart": 1762333504765,
+    "domInteractive": 1762333504765,
+    "domLoading": 1762333502731,
+    "domainLookupEnd": 1762333502149,
+    "domainLookupStart": 1762333501955,
+    "fetchStart": 1762333501954,
+    "loadEventEnd": 1762333506471,
+    "loadEventStart": 1762333506471,
+    "navigationStart": 1762333501952,
+    "redirectEnd": 0,
+    "redirectStart": 0,
+    "requestStart": 1762333502528,
+    "responseEnd": 1762333502727,
+    "responseStart": 1762333502725,
+    "secureConnectionStart": 1762333502336,
+    "unloadEventEnd": 0,
+    "unloadEventStart": 0
+  },
+  "resource_timing": {
+    "resources": [
+      {
+        "decodedBodySize": 562689,
+        "duration": 598.7999999970198,
+        "encodedBodySize": 48841,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/css/site.css",
+        "responseEnd": 1396.7999999970198,
+        "startTime": 798,
+        "transferSize": 49141,
+        "type": "link"
+      },
+      {
+        "decodedBodySize": 2807,
+        "duration": 202.5,
+        "encodedBodySize": 968,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/css/print.css",
+        "responseEnd": 1001.5,
+        "startTime": 799,
+        "transferSize": 1268,
+        "type": "link"
+      },
+      {
+        "decodedBodySize": 129427,
+        "duration": 615.0999999940395,
+        "encodedBodySize": 36005,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/js/vendor/jquery.js",
+        "responseEnd": 1414.3999999910593,
+        "startTime": 799.2999999970198,
+        "transferSize": 36305,
+        "type": "script"
+      },
+      {
+        "decodedBodySize": 8796,
+        "duration": 200.90000000596046,
+        "encodedBodySize": 2473,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/css/cookiePrivacy.css",
+        "responseEnd": 1654,
+        "startTime": 1453.0999999940395,
+        "transferSize": 2773,
+        "type": "link"
+      },
+      {
+        "decodedBodySize": 4751,
+        "duration": 204.90000000596046,
+        "encodedBodySize": 1353,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/js/cookiePrivacy2.js",
+        "responseEnd": 1658.2999999970198,
+        "startTime": 1453.3999999910593,
+        "transferSize": 1653,
+        "type": "script"
+      },
+      {
+        "decodedBodySize": 40899,
+        "duration": 207.5,
+        "encodedBodySize": 11737,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/js/plugins.js",
+        "responseEnd": 1869.7000000029802,
+        "startTime": 1662.2000000029802,
+        "transferSize": 12037,
+        "type": "script"
+      },
+      {
+        "decodedBodySize": 88640,
+        "duration": 209.70000000298023,
+        "encodedBodySize": 21605,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/js/splide/splide.js",
+        "responseEnd": 2096.2000000029802,
+        "startTime": 1886.5,
+        "transferSize": 21905,
+        "type": "script"
+      },
+      {
+        "decodedBodySize": 5402,
+        "duration": 197.6000000089407,
+        "encodedBodySize": 1066,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/js/splideHome.js",
+        "responseEnd": 2299.7000000029802,
+        "startTime": 2102.0999999940395,
+        "transferSize": 1366,
+        "type": "script"
+      },
+      {
+        "decodedBodySize": 8242,
+        "duration": 198,
+        "encodedBodySize": 1605,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/js/bdi-form.js",
+        "responseEnd": 2503.2999999970198,
+        "startTime": 2305.2999999970198,
+        "transferSize": 1905,
+        "type": "script"
+      },
+      {
+        "decodedBodySize": 45045,
+        "duration": 207,
+        "encodedBodySize": 10800,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/js/site.js",
+        "responseEnd": 2713.3999999910593,
+        "startTime": 2506.3999999910593,
+        "transferSize": 11100,
+        "type": "script"
+      },
+      {
+        "decodedBodySize": 40195,
+        "duration": 201.09999999403954,
+        "encodedBodySize": 13359,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/bdi-logo.svg",
+        "responseEnd": 2928.3999999910593,
+        "startTime": 2727.2999999970198,
+        "transferSize": 13659,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 130937,
+        "duration": 570.8999999910593,
+        "encodedBodySize": 130937,
+        "name": "https://www.bancaditalia.it/images/megamenu/acquerello-2.png",
+        "responseEnd": 3298.3999999910593,
+        "startTime": 2727.5,
+        "transferSize": 131237,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 22768,
+        "duration": 313.20000000298023,
+        "encodedBodySize": 22768,
+        "name": "https://www.bancaditalia.it/images/megamenu/podcast-megamenu.jpg",
+        "responseEnd": 3041,
+        "startTime": 2727.7999999970198,
+        "transferSize": 23068,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 24158,
+        "duration": 1356,
+        "encodedBodySize": 24158,
+        "name": "https://www.bancaditalia.it/images/megamenu/servizi-cittadino.jpg",
+        "responseEnd": 4083.8999999910593,
+        "startTime": 2727.8999999910593,
+        "transferSize": 24458,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 26738,
+        "duration": 1405.2999999970198,
+        "encodedBodySize": 26738,
+        "name": "https://www.bancaditalia.it/images/megamenu/menu-media.jpg",
+        "responseEnd": 4133.399999991059,
+        "startTime": 2728.0999999940395,
+        "transferSize": 27038,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 21431,
+        "duration": 1400.2999999970198,
+        "encodedBodySize": 21431,
+        "name": "https://www.bancaditalia.it/images/megamenu/Stats-4.jpg",
+        "responseEnd": 4128.5,
+        "startTime": 2728.2000000029802,
+        "transferSize": 21731,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 53820,
+        "duration": 1637.7000000029802,
+        "encodedBodySize": 53820,
+        "name": "https://www.bancaditalia.it/images/megamenu/menu-media-2.png",
+        "responseEnd": 4366.20000000298,
+        "startTime": 2728.5,
+        "transferSize": 54120,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 544,
+        "duration": 1006.3999999910593,
+        "encodedBodySize": 326,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/header-icon-search.svg",
+        "responseEnd": 3735.0999999940395,
+        "startTime": 2728.7000000029802,
+        "transferSize": 626,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 492,
+        "duration": 769.7000000029802,
+        "encodedBodySize": 492,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/socialbannertitlte/X-Twitter-Logo.png",
+        "responseEnd": 3498.5999999940395,
+        "startTime": 2728.8999999910593,
+        "transferSize": 792,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 451,
+        "duration": 1235.2000000029802,
+        "encodedBodySize": 451,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/socialbannertitlte/Linkedin-Logo.png",
+        "responseEnd": 3964.2000000029802,
+        "startTime": 2729,
+        "transferSize": 751,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 436,
+        "duration": 1234.2999999970198,
+        "encodedBodySize": 301,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/socialbannertitlte/Facebook-Logo.svg",
+        "responseEnd": 3963.5,
+        "startTime": 2729.2000000029802,
+        "transferSize": 601,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 292,
+        "duration": 1202.2999999970198,
+        "encodedBodySize": 292,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/socialbannertitlte/mail.png",
+        "responseEnd": 3931.7999999970198,
+        "startTime": 2729.5,
+        "transferSize": 592,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 14528,
+        "duration": 1518.5999999940395,
+        "encodedBodySize": 10894,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/bdi-logo-white.svg",
+        "responseEnd": 4248.29999999702,
+        "startTime": 2729.7000000029802,
+        "transferSize": 11194,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 248,
+        "duration": 1587.5,
+        "encodedBodySize": 248,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/Youtube-Logo-footer.png",
+        "responseEnd": 4317.399999991059,
+        "startTime": 2729.8999999910593,
+        "transferSize": 548,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 329,
+        "duration": 1567.7000000029802,
+        "encodedBodySize": 329,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/X-Logo-footer.png",
+        "responseEnd": 4297.70000000298,
+        "startTime": 2730,
+        "transferSize": 629,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 269,
+        "duration": 1617,
+        "encodedBodySize": 269,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/linkedin-Logo-footer.png",
+        "responseEnd": 4347.29999999702,
+        "startTime": 2730.2999999970198,
+        "transferSize": 569,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 282,
+        "duration": 1688.7999999970198,
+        "encodedBodySize": 282,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/rss-icon-footer.png",
+        "responseEnd": 4419.29999999702,
+        "startTime": 2730.5,
+        "transferSize": 582,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 261,
+        "duration": 1728.5999999940395,
+        "encodedBodySize": 261,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/email-icon-footer.png",
+        "responseEnd": 4459.29999999702,
+        "startTime": 2730.7000000029802,
+        "transferSize": 561,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 9317,
+        "duration": 1383.2999999970198,
+        "encodedBodySize": 9317,
+        "name": "https://www.bancaditalia.it/application/themes/bdi/images/header/logo.png",
+        "responseEnd": 4114.0999999940395,
+        "startTime": 2730.7999999970198,
+        "transferSize": 9617,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 183,
+        "duration": 807,
+        "encodedBodySize": 183,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/button_menu_arrow_down.png",
+        "responseEnd": 3547.7000000029802,
+        "startTime": 2740.7000000029802,
+        "transferSize": 483,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 194,
+        "duration": 1154,
+        "encodedBodySize": 194,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/arrow-btn-lang.png",
+        "responseEnd": 3895.3999999910593,
+        "startTime": 2741.3999999910593,
+        "transferSize": 494,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 664,
+        "duration": 596.2000000029802,
+        "encodedBodySize": 323,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/socialbannertitlte/print-icon-white.svg",
+        "responseEnd": 3338.2999999970198,
+        "startTime": 2742.0999999940395,
+        "transferSize": 623,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 1808,
+        "duration": 955.5,
+        "encodedBodySize": 1808,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/accordion-icon-arrow-up.png",
+        "responseEnd": 3698.5,
+        "startTime": 2743,
+        "transferSize": 2108,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 295,
+        "duration": 1008.9000000059605,
+        "encodedBodySize": 295,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/icon-arrow-forward-menu-right.png",
+        "responseEnd": 3752.5,
+        "startTime": 2743.5999999940395,
+        "transferSize": 595,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 313,
+        "duration": 792.9000000059605,
+        "encodedBodySize": 313,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/icon-arrow-next-menu-right.png",
+        "responseEnd": 3536.7999999970198,
+        "startTime": 2743.8999999910593,
+        "transferSize": 613,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 360,
+        "duration": 1772.2999999970198,
+        "encodedBodySize": 360,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/footer-extenal-link-icon.png",
+        "responseEnd": 4517,
+        "startTime": 2744.7000000029802,
+        "transferSize": 660,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 303504,
+        "duration": 578.9000000059605,
+        "encodedBodySize": 145897,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/fonts/Inter-Regular.ttf",
+        "responseEnd": 3324.5,
+        "startTime": 2745.5999999940395,
+        "transferSize": 146197,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 309432,
+        "duration": 1182.0999999940395,
+        "encodedBodySize": 156491,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/fonts/Inter-SemiBold.ttf",
+        "responseEnd": 3927.7999999970198,
+        "startTime": 2745.7000000029802,
+        "transferSize": 156791,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 515316,
+        "duration": 1046.800000011921,
+        "encodedBodySize": 247695,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/fonts/NotoSerif-Regular.ttf",
+        "responseEnd": 3792.7000000029802,
+        "startTime": 2745.8999999910593,
+        "transferSize": 247995,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 309772,
+        "duration": 1574.3999999910593,
+        "encodedBodySize": 157144,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/fonts/Inter-Bold.ttf",
+        "responseEnd": 4320.5999999940395,
+        "startTime": 2746.2000000029802,
+        "transferSize": 157444,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 5616,
+        "duration": 196.3999999910593,
+        "encodedBodySize": 5616,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/favicon.png",
+        "responseEnd": 4717.0999999940395,
+        "startTime": 4520.70000000298,
+        "transferSize": 5916,
+        "type": "other"
+      }
+    ],
+    "total_resources": 41,
+    "summary": {
+      "link": {
+        "count": 3,
+        "total_duration": 1002.2000000029802,
+        "total_size": 53182
+      },
+      "script": {
+        "count": 7,
+        "total_duration": 1839.800000011921,
+        "total_size": 86271
+      },
+      "img": {
+        "count": 19,
+        "total_duration": 23423.899999961257,
+        "total_size": 322373
+      },
+      "css": {
+        "count": 11,
+        "total_duration": 11469.000000014901,
+        "total_size": 714003
+      },
+      "other": {
+        "count": 1,
+        "total_duration": 196.3999999910593,
+        "total_size": 5916
+      }
+    }
+  },
+  "paint_timing": {
+    "first-contentful-paint": 2860,
+    "first-paint": 2860
+  },
+  "memory_usage": {
+    "jsHeapSizeLimit": 2248146944,
+    "totalJSHeapSize": 3780368,
+    "usedJSHeapSize": 2365468
+  },
+  "calculated_metrics": {
+    "page_load_time": 4519,
+    "dom_ready_time": 2814,
+    "dns_lookup_time": 194,
+    "tcp_connect_time": 378,
+    "server_response_time": 199,
+    "dom_processing_time": 3740,
+    "time_to_first_byte": 773
+  }
+}
+{
+  "timestamp": "2025-11-05T12:05:21.510488",
+  "url": "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh",
+  "navigation_timing": {
+    "connectEnd": 1762333518340,
+    "connectStart": 1762333517972,
+    "domComplete": 1762333521493,
+    "domContentLoadedEventEnd": 1762333520573,
+    "domContentLoadedEventStart": 1762333520572,
+    "domInteractive": 1762333520572,
+    "domLoading": 1762333518905,
+    "domainLookupEnd": 1762333517972,
+    "domainLookupStart": 1762333517971,
+    "fetchStart": 1762333517965,
+    "loadEventEnd": 1762333521494,
+    "loadEventStart": 1762333521494,
+    "navigationStart": 1762333517956,
+    "redirectEnd": 0,
+    "redirectStart": 0,
+    "requestStart": 1762333518340,
+    "responseEnd": 1762333518901,
+    "responseStart": 1762333518900,
+    "secureConnectionStart": 1762333518152,
+    "unloadEventEnd": 0,
+    "unloadEventStart": 0
+  },
+  "resource_timing": {
+    "resources": [
+      {
+        "decodedBodySize": 0,
+        "duration": 198.70000000298023,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/css/site.css",
+        "responseEnd": 1154.9000000059605,
+        "startTime": 956.2000000029802,
+        "transferSize": 300,
+        "type": "link"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 209.1000000089407,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/css/print.css",
+        "responseEnd": 1165.7000000029802,
+        "startTime": 956.5999999940395,
+        "transferSize": 300,
+        "type": "link"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 386.09999999403954,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/js/vendor/jquery.js",
+        "responseEnd": 1342.7999999970198,
+        "startTime": 956.7000000029802,
+        "transferSize": 300,
+        "type": "script"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 196,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/css/cookiePrivacy.css",
+        "responseEnd": 1558.9000000059605,
+        "startTime": 1362.9000000059605,
+        "transferSize": 300,
+        "type": "link"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 208.70000000298023,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/js/cookiePrivacy2.js",
+        "responseEnd": 1572,
+        "startTime": 1363.2999999970198,
+        "transferSize": 300,
+        "type": "script"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 201.5,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/js/plugins.js",
+        "responseEnd": 1780.5999999940395,
+        "startTime": 1579.0999999940395,
+        "transferSize": 300,
+        "type": "script"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 197.59999999403954,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/js/splide/splide.js",
+        "responseEnd": 1983.5999999940395,
+        "startTime": 1786,
+        "transferSize": 300,
+        "type": "script"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 197.90000000596046,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/js/splideHome.js",
+        "responseEnd": 2183.9000000059605,
+        "startTime": 1986,
+        "transferSize": 300,
+        "type": "script"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 196.09999999403954,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/js/bdi-form.js",
+        "responseEnd": 2382.5999999940395,
+        "startTime": 2186.5,
+        "transferSize": 300,
+        "type": "script"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 199.09999999403954,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/js/site.js",
+        "responseEnd": 2584.5999999940395,
+        "startTime": 2385.5,
+        "transferSize": 300,
+        "type": "script"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 198.40000000596046,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/bdi-logo.svg",
+        "responseEnd": 2785.9000000059605,
+        "startTime": 2587.5,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 195.59999999403954,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/images/megamenu/acquerello-2.png",
+        "responseEnd": 2783.5,
+        "startTime": 2587.9000000059605,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 192.70000000298023,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/images/megamenu/podcast-megamenu.jpg",
+        "responseEnd": 2781.4000000059605,
+        "startTime": 2588.7000000029802,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 601.1999999880791,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/images/megamenu/servizi-cittadino.jpg",
+        "responseEnd": 3190.5999999940395,
+        "startTime": 2589.4000000059605,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 597.2999999970198,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/images/megamenu/menu-media.jpg",
+        "responseEnd": 3187.2999999970198,
+        "startTime": 2590,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 613.6000000089407,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/images/megamenu/Stats-4.jpg",
+        "responseEnd": 3204.4000000059605,
+        "startTime": 2590.7999999970198,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 604.2999999970198,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/images/megamenu/menu-media-2.png",
+        "responseEnd": 3195.7999999970198,
+        "startTime": 2591.5,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 387.09999999403954,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/header-icon-search.svg",
+        "responseEnd": 2979.2999999970198,
+        "startTime": 2592.2000000029802,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 410.79999999701977,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/socialbannertitlte/X-Twitter-Logo.png",
+        "responseEnd": 3004.0999999940395,
+        "startTime": 2593.2999999970198,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 557.7000000029802,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/socialbannertitlte/Linkedin-Logo.png",
+        "responseEnd": 3151.2999999970198,
+        "startTime": 2593.5999999940395,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 577.3999999910593,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/socialbannertitlte/Facebook-Logo.svg",
+        "responseEnd": 3171.2999999970198,
+        "startTime": 2593.9000000059605,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 396.70000000298023,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/socialbannertitlte/mail.png",
+        "responseEnd": 2990.9000000059605,
+        "startTime": 2594.2000000029802,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 744.5,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/bdi-logo-white.svg",
+        "responseEnd": 3339.4000000059605,
+        "startTime": 2594.9000000059605,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 766.2999999970198,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/Youtube-Logo-footer.png",
+        "responseEnd": 3362,
+        "startTime": 2595.7000000029802,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 787.5999999940395,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/X-Logo-footer.png",
+        "responseEnd": 3383.5,
+        "startTime": 2595.9000000059605,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 800.3999999910593,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/linkedin-Logo-footer.png",
+        "responseEnd": 3396.5999999940395,
+        "startTime": 2596.2000000029802,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 787.7000000029802,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/rss-icon-footer.png",
+        "responseEnd": 3384,
+        "startTime": 2596.2999999970198,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 0,
+        "duration": 810.7999999970198,
+        "encodedBodySize": 0,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/email-icon-footer.png",
+        "responseEnd": 3407.2999999970198,
+        "startTime": 2596.5,
+        "transferSize": 300,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 9317,
+        "duration": 937.2000000029802,
+        "encodedBodySize": 9317,
+        "name": "https://www.bancaditalia.it/application/themes/bdi/images/header/logo.png",
+        "responseEnd": 3533.9000000059605,
+        "startTime": 2596.7000000029802,
+        "transferSize": 9617,
+        "type": "img"
+      },
+      {
+        "decodedBodySize": 309772,
+        "duration": 0,
+        "encodedBodySize": 157144,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/fonts/Inter-Bold.ttf",
+        "responseEnd": 2598.5999999940395,
+        "startTime": 2598.5999999940395,
+        "transferSize": 0,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 303504,
+        "duration": 0,
+        "encodedBodySize": 145897,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/fonts/Inter-Regular.ttf",
+        "responseEnd": 2598.9000000059605,
+        "startTime": 2598.9000000059605,
+        "transferSize": 0,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 309432,
+        "duration": 0,
+        "encodedBodySize": 156491,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/fonts/Inter-SemiBold.ttf",
+        "responseEnd": 2599.0999999940395,
+        "startTime": 2599.0999999940395,
+        "transferSize": 0,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 515316,
+        "duration": 0,
+        "encodedBodySize": 247695,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/fonts/NotoSerif-Regular.ttf",
+        "responseEnd": 2599.5,
+        "startTime": 2599.5,
+        "transferSize": 0,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 183,
+        "duration": 0,
+        "encodedBodySize": 183,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/button_menu_arrow_down.png",
+        "responseEnd": 2600.7000000029802,
+        "startTime": 2600.7000000029802,
+        "transferSize": 0,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 194,
+        "duration": 0,
+        "encodedBodySize": 194,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/arrow-btn-lang.png",
+        "responseEnd": 2601.5,
+        "startTime": 2601.5,
+        "transferSize": 0,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 664,
+        "duration": 0,
+        "encodedBodySize": 323,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/socialbannertitlte/print-icon-white.svg",
+        "responseEnd": 2602,
+        "startTime": 2602,
+        "transferSize": 0,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 1808,
+        "duration": 0,
+        "encodedBodySize": 1808,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/accordion-icon-arrow-up.png",
+        "responseEnd": 2602.7000000029802,
+        "startTime": 2602.7000000029802,
+        "transferSize": 0,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 295,
+        "duration": 0,
+        "encodedBodySize": 295,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/icon-arrow-forward-menu-right.png",
+        "responseEnd": 2603.2000000029802,
+        "startTime": 2603.2000000029802,
+        "transferSize": 0,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 313,
+        "duration": 0,
+        "encodedBodySize": 313,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/icon-arrow-next-menu-right.png",
+        "responseEnd": 2603.4000000059605,
+        "startTime": 2603.4000000059605,
+        "transferSize": 0,
+        "type": "css"
+      },
+      {
+        "decodedBodySize": 360,
+        "duration": 0,
+        "encodedBodySize": 360,
+        "name": "https://www.bancaditalia.it/application/themes/bdi2/img/footer-extenal-link-icon.png",
+        "responseEnd": 2603.9000000059605,
+        "startTime": 2603.9000000059605,
+        "transferSize": 0,
+        "type": "css"
+      }
+    ],
+    "total_resources": 40,
+    "summary": {
+      "link": {
+        "count": 3,
+        "total_duration": 603.8000000119209,
+        "total_size": 900
+      },
+      "script": {
+        "count": 7,
+        "total_duration": 1586.9999999850988,
+        "total_size": 2100
+      },
+      "img": {
+        "count": 19,
+        "total_duration": 10967.299999967217,
+        "total_size": 15017
+      },
+      "css": {
+        "count": 11,
+        "total_duration": 0,
+        "total_size": 0
+      }
+    }
+  },
+  "paint_timing": {
+    "first-contentful-paint": 2644,
+    "first-paint": 2644
+  },
+  "memory_usage": {
+    "jsHeapSizeLimit": 2248146944,
+    "totalJSHeapSize": 10801958,
+    "usedJSHeapSize": 7552174
+  },
+  "calculated_metrics": {
+    "page_load_time": 3538,
+    "dom_ready_time": 2617,
+    "dns_lookup_time": 1,
+    "tcp_connect_time": 368,
+    "server_response_time": 561,
+    "dom_processing_time": 2588,
+    "time_to_first_byte": 944
+  }
+}
+{
+  "type": "session_summary",
+  "summary": {
+    "total_page_loads": 2,
+    "average_load_time": 4028.5,
+    "average_dom_ready_time": 2715.5,
+    "slowest_page": {
+      "url": "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html",
+      "load_time": 4519
+    },
+    "fastest_page": {
+      "url": "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh",
+      "load_time": 3538
+    }
+  }
+}
+{
+  "type": "session_summary",
+  "summary": {
+    "total_page_loads": 2,
+    "average_load_time": 4028.5,
+    "average_dom_ready_time": 2715.5,
+    "slowest_page": {
+      "url": "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html",
+      "load_time": 4519
+    },
+    "fastest_page": {
+      "url": "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh",
+      "load_time": 3538
+    }
+  }
+}

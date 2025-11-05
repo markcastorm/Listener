@@ -1,0 +1,24 @@
+{
+  "timestamp": "2025-11-05T11:45:45.783885",
+  "level": "SEVERE",
+  "message": "security - Error with Permissions-Policy header: Parse of permissions policy failed because of errors reported by structured header parser.",
+  "source": "security"
+}
+{
+  "timestamp": "2025-11-05T11:45:45.784863",
+  "level": "SEVERE",
+  "message": "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html 1:44 Uncaught SyntaxError: Illegal return statement",
+  "source": "javascript"
+}
+{
+  "timestamp": "2025-11-05T11:45:52.637536",
+  "level": "SEVERE",
+  "message": "security - Error with Permissions-Policy header: Parse of permissions policy failed because of errors reported by structured header parser.",
+  "source": "security"
+}
+{
+  "timestamp": "2025-11-05T11:45:52.638550",
+  "level": "SEVERE",
+  "message": "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh 1:44 Uncaught SyntaxError: Illegal return statement",
+  "source": "javascript"
+}

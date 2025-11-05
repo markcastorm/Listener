@@ -1,0 +1,29 @@
+Timestamp,Event Type,URL,Element Tag,Element ID,Element Class,Element Text,CSS Selector,XPath
+2025-11-05T13:15:00.550110,page_load,https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html,page,,,,,
+2025-11-05T13:15:07.064879,hover,unknown,,,,"In questa sezione è riportato l'elenco delle aste effettuate dalla Banca d'Italia, con informazioni ",,
+2025-11-05T13:15:07.067886,hover,unknown,,,,ACCETTA TUTTI I COOKIE,,
+2025-11-05T13:15:08.491062,click,https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh,span,,['cb_bt-icon-text'],,span.cb_bt-icon-text,"//span[contains(@class,'cb_bt-icon-text')]"
+2025-11-05T13:15:08.712936,hover,unknown,,,,"Risultati aste dei titoli di Stato
+Condividi
+Stampa la pagina",,
+2025-11-05T13:15:08.714934,hover,unknown,,,,"In questa sezione è riportato l'elenco delle aste effettuate dalla Banca d'Italia, con informazioni ",,
+2025-11-05T13:15:12.394023,hover,unknown,,,,"Le aste dei BOT si svolgono con il metodo dell'asta competitiva, nella quale l'aggiudicazione dei ti",,
+2025-11-05T13:15:12.397021,hover,unknown,,,,"Le aste dei BOT si svolgono con il metodo dell'asta competitiva, nella quale l'aggiudicazione dei ti",,
+2025-11-05T13:15:12.941841,hover,unknown,,,,Aste dell'anno corrente al 31.10.2025ZIP 40 KB,,
+2025-11-05T13:15:12.943838,hover,unknown,,,,Aste dell'anno corrente al 31.10.2025ZIP 40 KB,,
+2025-11-05T13:15:14.242424,click,https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh,a,,"['accordion-link', 'accordion-link-pdf']",Aste dell'anno corrente al 31.10.2025ZIP 40 KB,a.accordion-link.accordion-link-pdf,"//a[contains(@class,'accordion-link') and contains(@class,'accordion-link-pdf') and contains(text(),'Aste dell'anno corrente al 31.')]"
+2025-11-05T13:15:14.871052,click,https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh,a,,"['accordion-link', 'accordion-link-pdf']",Aste dell'anno corrente al 31.10.2025ZIP 40 KB,a.accordion-link.accordion-link-pdf,"//a[contains(@class,'accordion-link') and contains(@class,'accordion-link-pdf') and contains(text(),'Aste dell'anno corrente al 31.')]"
+2025-11-05T13:15:20.765102,hover,unknown,,,,"Vai al contenuto principale
+Home page
+Chi siamo
+Compiti
+Servizi al cittadino
+Pubblicazioni
+Statistic",,
+2025-11-05T13:15:20.767098,hover,unknown,,,,"Vai al contenuto principale
+Home page
+Chi siamo
+Compiti
+Servizi al cittadino
+Pubblicazioni
+Statistic",,

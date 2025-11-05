@@ -1,0 +1,51 @@
+Timestamp,Event Type,URL,Element Tag,Element ID,Element Class,Element Text,CSS Selector,XPath
+2025-11-05T12:14:23.866941,page_load,https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html,page,,,,,
+2025-11-05T12:14:29.178838,hover,unknown,,,,"Vai al contenuto principale
+Home page
+Chi siamo
+Compiti
+Servizi al cittadino
+Pubblicazioni
+Statistic",,
+2025-11-05T12:14:29.180838,hover,unknown,,,,PREFERENZE COOKIE,,
+2025-11-05T12:14:29.183841,hover,unknown,,,,ACCETTA TUTTI I COOKIE,,
+2025-11-05T12:14:29.184836,hover,unknown,,,,"Vai al contenuto principale
+Home page
+Chi siamo
+Compiti
+Servizi al cittadino
+Pubblicazioni
+Statistic",,
+2025-11-05T12:14:29.185834,hover,unknown,,,,PREFERENZE COOKIE,,
+2025-11-05T12:14:29.186834,hover,unknown,,,,ACCETTA TUTTI I COOKIE,,
+2025-11-05T12:14:31.253020,hover,unknown,,,,ACCETTA TUTTI I COOKIE,,
+2025-11-05T12:14:31.255020,hover,unknown,,,,ACCETTA TUTTI I COOKIE,,
+2025-11-05T12:14:34.490902,navigate,https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh,page,,,,,
+2025-11-05T12:14:34.682794,hover,unknown,,,,"Risultati aste dei titoli di Stato
+Condividi
+Stampa la pagina",,
+2025-11-05T12:14:35.300439,click,https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh,span,,['cb_bt-icon-text'],,span.cb_bt-icon-text,"//span[contains(@class,'cb_bt-icon-text')]"
+2025-11-05T12:14:35.476028,hover,unknown,,,,"Risultati aste dei titoli di Stato
+Condividi
+Stampa la pagina",,
+2025-11-05T12:14:35.477027,hover,unknown,,,,"Risultati aste dei titoli di Stato
+Condividi
+Stampa la pagina",,
+2025-11-05T12:14:36.504400,hover,unknown,,,,Aste dell'anno corrente al 31.10.2025ZIP 40 KB,,
+2025-11-05T12:14:36.505399,hover,unknown,,,,Aste dell'anno corrente al 31.10.2025ZIP 40 KB,,
+2025-11-05T12:14:38.162037,click,https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh,a,,"['accordion-link', 'accordion-link-pdf']",Aste dell'anno corrente al 31.10.2025ZIP 40 KB,a.accordion-link.accordion-link-pdf,"//a[contains(@class,'accordion-link') and contains(@class,'accordion-link-pdf') and contains(text(),'Aste dell'anno corrente al 31.')]"
+2025-11-05T12:14:38.732674,click,https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh,a,,"['accordion-link', 'accordion-link-pdf']",Aste dell'anno corrente al 31.10.2025ZIP 40 KB,a.accordion-link.accordion-link-pdf,"//a[contains(@class,'accordion-link') and contains(@class,'accordion-link-pdf') and contains(text(),'Aste dell'anno corrente al 31.')]"
+2025-11-05T12:14:44.684459,hover,unknown,,,,"Vai al contenuto principale
+Home page
+Chi siamo
+Compiti
+Servizi al cittadino
+Pubblicazioni
+Statistic",,
+2025-11-05T12:14:44.685457,hover,unknown,,,,"Vai al contenuto principale
+Home page
+Chi siamo
+Compiti
+Servizi al cittadino
+Pubblicazioni
+Statistic",,

@@ -1,0 +1,32 @@
+[
+  {
+    "timestamp": "2025-11-05T11:45:40.541857",
+    "event_type": "page_load",
+    "element_tag": "page",
+    "element_text": "",
+    "recommended_selectors": {
+      "id": null,
+      "css_selector": null,
+      "xpath_relative": null,
+      "name": null,
+      "class": null
+    },
+    "location": {},
+    "url": "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html"
+  },
+  {
+    "timestamp": "2025-11-05T11:45:52.483205",
+    "event_type": "navigate",
+    "element_tag": "page",
+    "element_text": "",
+    "recommended_selectors": {
+      "id": null,
+      "css_selector": null,
+      "xpath_relative": null,
+      "name": null,
+      "class": null
+    },
+    "location": {},
+    "url": "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh"
+  }
+]

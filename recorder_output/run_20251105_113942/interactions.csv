@@ -1,0 +1,3 @@
+Timestamp,Event Type,URL,Element Tag,Element ID,Element Class,Element Text,CSS Selector,XPath
+2025-11-05T11:39:55.569463,page_load,https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html,page,,,,,
+2025-11-05T11:40:04.626856,click,https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh,a,,"['accordion-link', 'accordion-link-pdf']",Aste dell'anno corrente al 31.10.2025ZIP 40 KB,a.accordion-link.accordion-link-pdf,"//a[contains(@class,'accordion-link') and contains(@class,'accordion-link-pdf') and contains(text(),'Aste dell'anno corrente al 31.')]"

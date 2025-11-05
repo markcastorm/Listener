@@ -1,0 +1,3 @@
+Timestamp,Event Type,URL,Element Tag,Element ID,Element Class,Element Text,CSS Selector,XPath
+2025-11-05T11:43:49.551716,page_load,https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html,page,,,,,
+2025-11-05T11:44:07.274598,navigate,https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh,page,,,,,

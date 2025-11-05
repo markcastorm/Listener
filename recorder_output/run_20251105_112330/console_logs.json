@@ -1,0 +1,12 @@
+{
+  "timestamp": "2025-11-05T11:23:50.093739",
+  "level": "SEVERE",
+  "message": "security - Error with Permissions-Policy header: Parse of permissions policy failed because of errors reported by structured header parser.",
+  "source": "security"
+}
+{
+  "timestamp": "2025-11-05T11:23:50.095738",
+  "level": "SEVERE",
+  "message": "security - Error with Permissions-Policy header: Parse of permissions policy failed because of errors reported by structured header parser.",
+  "source": "security"
+}

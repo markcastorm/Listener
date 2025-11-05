@@ -1,0 +1,24 @@
+{
+  "timestamp": "2025-11-05T12:14:29.161848",
+  "level": "SEVERE",
+  "message": "security - Error with Permissions-Policy header: Parse of permissions policy failed because of errors reported by structured header parser.",
+  "source": "security"
+}
+{
+  "timestamp": "2025-11-05T12:14:29.162866",
+  "level": "SEVERE",
+  "message": "javascript 189:17 Uncaught TypeError: Failed to execute 'observe' on 'MutationObserver': parameter 1 is not of type 'Node'.",
+  "source": "javascript"
+}
+{
+  "timestamp": "2025-11-05T12:14:34.664804",
+  "level": "SEVERE",
+  "message": "security - Error with Permissions-Policy header: Parse of permissions policy failed because of errors reported by structured header parser.",
+  "source": "security"
+}
+{
+  "timestamp": "2025-11-05T12:14:34.665803",
+  "level": "SEVERE",
+  "message": "javascript 189:17 Uncaught TypeError: Failed to execute 'observe' on 'MutationObserver': parameter 1 is not of type 'Node'.",
+  "source": "javascript"
+}

@@ -1,0 +1,25 @@
+Perfect! Your comprehensive model evaluation CSV is ready at Zen-Models.csv.
+Summary
+What I've created:
+Tested Models: 10 models actively tested across code generation, reasoning, analysis, and architecture tasks
+CSV Columns: Model, Status, Context_Window, Capabilities, Best_For, Speed, Quality_Score, Use_Case_Examples, Claude_Selection_Logic
+Selection Logic: Each model has specific guidance on when Claude should delegate tasks to it via Zen MCP
+Top Performers (10/10 Quality):
+deepseek/deepseek-r1: Complex algorithms with deep reasoning (palindromes, DP)
+qwen/qwen-2.5-72b-instruct: Architecture decisions & system design trade-offs
+qwen/qwen-2.5-coder-32b-instruct: Clean algorithm implementations with tests
+gemini-2.5-pro (via zen_clink): Deep analysis with structured responses
+Strong Performers (8-9/10):
+qwen/qwen3-235b-a22b: API comparisons & technical explanations
+qwen/qwen3-coder: Well-documented code implementations
+deepseek/deepseek-chat-v3.1: Practical production-ready solutions
+mistralai/mistral-nemo: Software principles & design patterns
+meta-llama/llama-3.3-70b-instruct: Code analysis & SQL queries
+google/gemma-3-27b-it: Algorithm complexity & CS theory
+How to Use This: When working with Claude, reference this CSV to intelligently delegate:
+Small refactors → Use fast free models like deepseek-chat-v3.1
+Complex algorithms → Use deepseek-r1 or qwen-2.5-coder-32b-instruct
+Architecture decisions → Use qwen-2.5-72b-instruct or Gemini Pro via clink
+Educational explanations → Use mistral-nemo or gemma-3-27b-it
+Deep analysis → Use Gemini Pro via zen_clink
+This will save massive Claude tokens while maintaining quality!

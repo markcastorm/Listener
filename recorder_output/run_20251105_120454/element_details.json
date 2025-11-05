@@ -1,0 +1,72 @@
+{
+  "timestamp": "2025-11-05T12:05:27.856990",
+  "tag_name": "a",
+  "text": "Aste dell'anno corrente al 31.10.2025ZIP 40 KB",
+  "selectors": {
+    "classes": [
+      "accordion-link",
+      "accordion-link-pdf"
+    ],
+    "css_by_class": ".accordion-link.accordion-link-pdf",
+    "xpath_by_class": "//*[@class='accordion-link accordion-link-pdf']",
+    "link_text": "Aste dell'anno corrente al 31.10.2025ZIP 40 KB",
+    "partial_link_text": "Aste dell'anno corre",
+    "xpath_absolute": "//*[@id=\"__bdi_acc_69840ae5-41b1-4383-8c80-d9e04ed689aa\"]/div[1]/ul[1]/li[1]/a[1]",
+    "xpath_relative": "//a[contains(@class,'accordion-link') and contains(@class,'accordion-link-pdf') and contains(text(),'Aste dell'anno corrente al 31.')]",
+    "css_selector": "a.accordion-link.accordion-link-pdf"
+  },
+  "attributes": {
+    "class": "accordion-link accordion-link-pdf",
+    "href": "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/Aste_anno_corrente.zip",
+    "all_attributes": {
+      "class": "accordion-link accordion-link-pdf",
+      "href": "/compiti/operazioni-mef/risultati-aste/Aste_anno_corrente.zip\n"
+    }
+  },
+  "css_properties": {
+    "display": "inline-block",
+    "visibility": "visible",
+    "opacity": "1",
+    "position": "static",
+    "z-index": "auto",
+    "width": "366.656px",
+    "height": "26px",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgba(51, 65, 85, 1)",
+    "font-size": "16px"
+  },
+  "location": {
+    "x": 312,
+    "y": 674
+  },
+  "size": {
+    "width": 367,
+    "height": 26
+  },
+  "visibility": {
+    "is_displayed": true,
+    "is_enabled": true,
+    "is_selected": null
+  },
+  "context": {
+    "parent_tag": "li",
+    "parent_id": "",
+    "parent_class": "",
+    "prev_sibling_tag": "div",
+    "next_sibling_tag": "p"
+  },
+  "iframe_context": {
+    "in_iframe": false
+  },
+  "selector_reliability": {
+    "css_selector": {
+      "works": true,
+      "unique": false,
+      "count": 3
+    },
+    "xpath_relative": {
+      "works": false
+    }
+  },
+  "url": "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html?dotcache=refresh"
+}

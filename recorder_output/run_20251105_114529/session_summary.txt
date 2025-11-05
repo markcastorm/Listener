@@ -1,0 +1,25 @@
+======================================================================
+WEB INTERACTION RECORDER - SESSION SUMMARY
+======================================================================
+
+Session Start: 2025-11-05T11:45:36.049972
+Session End: 2025-11-05T11:46:09.361530
+
+INTERACTION STATISTICS:
+----------------------------------------------------------------------
+  Total Interactions: 2
+  - Clicks: 0
+  - Inputs: 0
+  - Scrolls: 0
+  - Page Loads: 1
+  - Downloads: 0
+
+FILE OUTPUTS:
+----------------------------------------------------------------------
+  Interaction Log: interaction_log.json
+  Element Details: element_details.json
+  Performance Metrics: performance_metrics.json
+  Network Requests: network_requests.json
+  Console Logs: console_logs.json
+
+======================================================================
