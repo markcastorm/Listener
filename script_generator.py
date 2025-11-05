@@ -117,11 +117,13 @@ class ScriptGenerator:
 
     def _generate_header(self):
         """Generate script header with imports"""
+        # Convert Windows backslashes to forward slashes to avoid escape sequence issues
+        source_path = str(self.log_path).replace('\\', '/')
         return [
             '"""',
             'Auto-generated Selenium script',
             f'Generated: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}',
-            f'Source: {self.log_path}',
+            f'Source: {source_path}',
             '"""',
             '',
             'import time',
