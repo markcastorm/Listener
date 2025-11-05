@@ -125,9 +125,11 @@ class ScriptGenerator:
             '"""',
             '',
             'import time',
+            'import os',
+            'from pathlib import Path',
             'from selenium import webdriver',
             'from selenium.webdriver.common.by import By',
-            'from selenium.webdriver.support.ui import WebDriverWait',
+            'from selenium.webdriver.support.ui import WebDriverWait, Select',
             'from selenium.webdriver.support import expected_conditions as EC',
             'import undetected_chromedriver as uc',
             '',
@@ -137,6 +139,35 @@ class ScriptGenerator:
             '    driver = uc.Chrome()',
             '    driver.implicitly_wait(10)',
             '    return driver',
+            '',
+            '',
+            'def wait_for_download_completion(download_dir, initial_files, timeout=120):',
+            '    """Wait for a new file to appear and finish downloading"""',
+            '    start_time = time.time()',
+            '    while time.time() - start_time < timeout:',
+            '        current_files = set(os.listdir(download_dir))',
+            '        new_files = current_files - initial_files',
+            '        ',
+            '        # Remove temporary/partial downloads',
+            '        complete_files = {f for f in new_files if not f.endswith((".crdownload", ".tmp", ".part"))}',
+            '        ',
+            '        if complete_files:',
+            '            new_file = list(complete_files)[0]',
+            '            file_path = os.path.join(download_dir, new_file)',
+            '            ',
+            '            # Check file size stability (ensure download is complete)',
+            '            time.sleep(1)',
+            '            size1 = os.path.getsize(file_path)',
+            '            time.sleep(2)',
+            '            size2 = os.path.getsize(file_path)',
+            '            ',
+            '            if size1 == size2 and size2 > 0:',
+            '                print(f"Download complete: {new_file}")',
+            '                return file_path',
+            '        ',
+            '        time.sleep(1)',
+            '    ',
+            '    raise TimeoutError(f"Download did not complete within {timeout} seconds")',
             '',
         ]
 
@@ -158,6 +189,14 @@ class ScriptGenerator:
             context = element.get('context', {})
             attributes = element.get('attributes', {})
             element_text = element.get('text', '')[:50]
+
+            # Check if this is likely a download button
+            is_download = False
+            download_keywords = ['download', 'scarica', 'télécharger', 'descargar', '다운로드']
+            if element_text and any(keyword in element_text.lower() for keyword in download_keywords):
+                is_download = True
+            elif attributes.get('href', '').endswith(('.zip', '.xlsx', '.xls', '.csv', '.pdf', '.doc', '.docx')):
+                is_download = True
 
             # Try parent ID first (best selector strategy)
             parent_id = context.get('parent_id', '')
@@ -194,19 +233,162 @@ class ScriptGenerator:
 
             lines.append('element.click()')
 
-            # Add wait time based on next interaction
-            lines.append('time.sleep(2)  # Wait for action to complete')
+            # If this is a download button, add download wait logic
+            if is_download:
+                lines.append('')
+                lines.append('# Wait for download to complete')
+                lines.append('download_dir = os.path.join(os.getcwd(), "downloads")')
+                lines.append('os.makedirs(download_dir, exist_ok=True)')
+                lines.append('initial_files = set(os.listdir(download_dir))')
+                lines.append('downloaded_file = wait_for_download_completion(download_dir, initial_files)')
+                lines.append('print(f"File downloaded: {downloaded_file}")')
+            else:
+                # Add wait time based on next interaction
+                lines.append('time.sleep(2)  # Wait for action to complete')
 
         elif event_type == 'input':
-            element = interaction.get('element', {})
-            selectors = interaction.get('recommended_selectors', {})
-            value = interaction.get('additional_data', {}).get('input_value', '')
+            target = interaction.get('target', {})
+            payload = interaction.get('payload', {})
 
-            best_selector = element.get('bestSelector') or selectors.get('css_selector')
-            lines.append(f"# Step {index + 1}: Input text")
-            lines.append(f'element = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "{best_selector}")))')
-            lines.append(f'element.clear()')
+            # Get value from payload
+            value = payload.get('value', '')
+            input_type = target.get('inputType', 'text')
+
+            # Get best selector
+            element_id = target.get('id')
+            name = target.get('name')
+            best_selector = target.get('bestSelector')
+
+            lines.append(f"# Step {index + 1}: Input text into {input_type} field")
+            lines.append(f'print("Entering text: {value[:30]}...")')
+
+            # Choose selector
+            if element_id:
+                lines.append(f'element = wait.until(EC.presence_of_element_located((By.ID, "{element_id}")))')
+            elif name:
+                lines.append(f'element = wait.until(EC.presence_of_element_located((By.NAME, "{name}")))')
+            elif best_selector:
+                lines.append(f'element = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "{best_selector}")))')
+            else:
+                lines.append('# WARNING: No reliable selector for input field')
+
+            lines.append('element.clear()')
             lines.append(f'element.send_keys("{value}")')
+            lines.append('time.sleep(1)  # Wait for input to register')
+
+        elif event_type == 'select':
+            target = interaction.get('target', {})
+            payload = interaction.get('payload', {})
+
+            # Get dropdown info
+            element_id = target.get('id')
+            name = target.get('name')
+            best_selector = target.get('bestSelector')
+
+            # Get selected option info
+            selected_text = payload.get('selectedText', '')
+            selected_value = payload.get('selectedValue', '')
+            selected_index = payload.get('selectedIndex', 0)
+
+            lines.append(f"# Step {index + 1}: Select dropdown option")
+            lines.append(f'print("Selecting: {selected_text}...")')
+
+            # Find dropdown element
+            if element_id:
+                lines.append(f'dropdown = wait.until(EC.presence_of_element_located((By.ID, "{element_id}")))')
+            elif name:
+                lines.append(f'dropdown = wait.until(EC.presence_of_element_located((By.NAME, "{name}")))')
+            elif best_selector:
+                lines.append(f'dropdown = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "{best_selector}")))')
+            else:
+                lines.append('# WARNING: No reliable selector for dropdown')
+
+            lines.append('select = Select(dropdown)')
+
+            # Choose best selection method
+            if selected_text and selected_text != selected_value:
+                # Use visible text (best for non-English text like Korean)
+                lines.append(f'select.select_by_visible_text("{selected_text}")')
+            elif selected_value:
+                lines.append(f'select.select_by_value("{selected_value}")')
+            else:
+                lines.append(f'select.select_by_index({selected_index})')
+
+            lines.append('time.sleep(1)  # Wait for dropdown selection to register')
+
+        elif event_type == 'custom_dropdown_select':
+            target = interaction.get('target', {})
+            payload = interaction.get('payload', {})
+
+            # Get dropdown button info
+            element_id = target.get('id')
+            best_selector = target.get('bestSelector')
+            role = target.get('role', 'combobox')
+
+            # Get selected option info
+            selected_text = payload.get('selectedOptionText', '')
+            selected_selector = payload.get('selectedOptionSelector', '')
+            available_options = payload.get('availableOptions', [])
+
+            lines.append(f"# Step {index + 1}: Select custom dropdown option (role='{role}')")
+            lines.append(f'print("Selecting custom dropdown: {selected_text}...")')
+
+            # Find and click the dropdown button
+            if element_id:
+                lines.append(f'dropdown_button = wait.until(EC.element_to_be_clickable((By.ID, "{element_id}")))')
+            elif best_selector:
+                lines.append(f'dropdown_button = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "{best_selector}")))')
+            else:
+                lines.append('# WARNING: No reliable selector for custom dropdown button')
+                lines.append('# You may need to manually specify the selector')
+
+            # Scroll into view and click to open dropdown
+            lines.append('driver.execute_script("arguments[0].scrollIntoView({behavior: \'instant\', block: \'center\'});", dropdown_button)')
+            lines.append('time.sleep(0.5)')
+            lines.append('dropdown_button.click()')
+            lines.append('time.sleep(1)  # Wait for dropdown to open')
+
+            # Find and click the option
+            if selected_text:
+                # Try to find by exact text match in listbox
+                lines.append(f'# Find option with text: {selected_text}')
+                lines.append(f'option = wait.until(EC.element_to_be_clickable((By.XPATH, "//div[@role=\'listbox\']//div[@role=\'option\' and contains(., \'{selected_text}\')]")))')
+                lines.append('option.click()')
+            elif selected_selector:
+                lines.append(f'option = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "{selected_selector}")))')
+                lines.append('option.click()')
+            else:
+                lines.append('# WARNING: No reliable selector for option')
+
+            lines.append('time.sleep(1)  # Wait for selection to register')
+
+        elif event_type == 'iframe_switch':
+            payload = interaction.get('payload', {})
+            path = payload.get('path', [])
+            switch_to_default = payload.get('switchToDefault', False)
+
+            lines.append(f"# Step {index + 1}: Switch iframe context")
+
+            if switch_to_default:
+                lines.append('print("Switching to default content...")')
+                lines.append('driver.switch_to.default_content()')
+            else:
+                lines.append('print("Switching iframe context...")')
+                lines.append('driver.switch_to.default_content()')
+
+                for frame_info in path:
+                    frame_type = frame_info.get('type')
+                    frame_value = frame_info.get('value')
+
+                    if frame_type == 'name':
+                        lines.append(f'driver.switch_to.frame("{frame_value}")')
+                    elif frame_type == 'id':
+                        lines.append(f'iframe = driver.find_element(By.ID, "{frame_value}")')
+                        lines.append('driver.switch_to.frame(iframe)')
+                    elif frame_type == 'index':
+                        lines.append(f'driver.switch_to.frame({frame_value})')
+
+            lines.append('time.sleep(0.5)')
 
         elif event_type == 'navigate':
             url = interaction.get('url')
@@ -250,6 +432,8 @@ class ScriptGenerator:
             'filtered_interactions': len(self.filtered_interactions),
             'clicks': sum(1 for i in self.filtered_interactions if i.get('event_type') == 'click'),
             'inputs': sum(1 for i in self.filtered_interactions if i.get('event_type') == 'input'),
+            'selects': sum(1 for i in self.filtered_interactions if i.get('event_type') == 'select'),
+            'custom_dropdown_selects': sum(1 for i in self.filtered_interactions if i.get('event_type') == 'custom_dropdown_select'),
             'navigations': sum(1 for i in self.filtered_interactions if i.get('event_type') == 'navigate'),
             'page_loads': sum(1 for i in self.filtered_interactions if i.get('event_type') == 'page_load'),
         }
@@ -279,6 +463,7 @@ def main():
     print(f"After noise filtering: {summary['filtered_interactions']}")
     print(f"  - Clicks: {summary['clicks']}")
     print(f"  - Inputs: {summary['inputs']}")
+    print(f"  - Selects (dropdowns): {summary['selects']}")
     print(f"  - Navigations: {summary['navigations']}")
     print(f"  - Page loads: {summary['page_loads']}")
     print("="*70)

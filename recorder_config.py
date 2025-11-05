@@ -204,6 +204,9 @@ LOG_TIMESTAMP_FORMAT = "%Y-%m-%d %H:%M:%S.%f"
 EVENT_TYPES = {
     'CLICK': 'click',
     'INPUT': 'input',
+    'SELECT': 'select',                       # Standard <select> dropdowns (v2.0)
+    'CUSTOM_DROPDOWN_SELECT': 'custom_dropdown_select',  # Custom role="combobox" dropdowns (v3.0 - KMFK-ready)
+    'CHANGE': 'change',                       # Checkbox/radio changes (v2.0)
     'SCROLL': 'scroll',
     'NAVIGATE': 'navigate',
     'DOWNLOAD': 'download',
