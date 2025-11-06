@@ -197,34 +197,42 @@ class ScriptGenerator:
             download_keywords = ['download', 'scarica', 'télécharger', 'descargar', '다운로드']
             if element_text and any(keyword in element_text.lower() for keyword in download_keywords):
                 is_download = True
-            elif attributes.get('href', '').endswith(('.zip', '.xlsx', '.xls', '.csv', '.pdf', '.doc', '.docx')):
-                is_download = True
+            else:
+                href = attributes.get('href') if attributes else None
+                if href and isinstance(href, str) and href.endswith(('.zip', '.xlsx', '.xls', '.csv', '.pdf', '.doc', '.docx')):
+                    is_download = True
 
-            # Try parent ID first (best selector strategy)
-            parent_id = context.get('parent_id', '')
-            parent_tag = context.get('parent_tag', '')
-
-            # Try element's own ID
-            element_id = attributes.get('all_attributes', {}).get('id')
-
-            # Fallback selectors
+            # KMFK Strategy: Prioritize best_selector (ARIA/role-based)
+            best_selector = selectors.get('best_selector')
+            element_id = selectors.get('id')
             css_selector = selectors.get('css_selector')
+            xpath_relative = selectors.get('xpath_relative')
             xpath = selectors.get('xpath_absolute')
             link_text = selectors.get('link_text')
+            aria_label = selectors.get('aria_label')
+            role = selectors.get('role')
 
             lines.append(f"# Step {index + 1}: Click element")
             lines.append(f'print("Clicking: {element_text}...")')
 
-            # Choose best selector strategy - prefer IDs
-            if parent_id:
-                # Parent has ID - use it (e.g., button#cb-AcceptAll)
-                parent_selector = f"#{parent_id}"
-                lines.append(f'# Using parent element with ID: {parent_id}')
-                lines.append(f'element = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "{parent_selector}")))')
+            # Choose best selector strategy - KMFK priority: best_selector > aria > id > css > xpath
+            if best_selector:
+                # KMFK best_selector (can be XPath or CSS)
+                if best_selector.startswith('//'):
+                    lines.append(f'# Using KMFK best_selector (XPath)')
+                    lines.append(f'element = wait.until(EC.element_to_be_clickable((By.XPATH, "{best_selector}")))')
+                else:
+                    lines.append(f'# Using KMFK best_selector (CSS)')
+                    lines.append(f'element = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "{best_selector}")))')
+            elif aria_label:
+                lines.append(f'# Using ARIA label')
+                lines.append(f'element = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "[aria-label=\'{aria_label}\']")))')
             elif element_id:
                 lines.append(f'element = wait.until(EC.element_to_be_clickable((By.ID, "{element_id}")))')
             elif link_text:
                 lines.append(f'element = wait.until(EC.element_to_be_clickable((By.LINK_TEXT, "{link_text}")))')
+            elif xpath_relative:
+                lines.append(f'element = wait.until(EC.element_to_be_clickable((By.XPATH, "{xpath_relative}")))')
             elif css_selector:
                 lines.append(f'element = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "{css_selector}")))')
             elif xpath:
@@ -251,26 +259,34 @@ class ScriptGenerator:
         elif event_type == 'input':
             target = interaction.get('target', {})
             payload = interaction.get('payload', {})
+            selectors = target.get('selectors', {})
+            attributes = target.get('attributes', {})
 
             # Get value from payload
             value = payload.get('value', '')
-            input_type = target.get('inputType', 'text')
+            input_type = attributes.get('type', 'text')
 
-            # Get best selector
-            element_id = target.get('id')
-            name = target.get('name')
-            best_selector = target.get('bestSelector')
+            # Get best selector from nested selectors object
+            element_id = selectors.get('id')
+            name = selectors.get('name')
+            best_selector = selectors.get('best_selector')
+            css_selector = selectors.get('css_selector')
 
             lines.append(f"# Step {index + 1}: Input text into {input_type} field")
             lines.append(f'print("Entering text: {value[:30]}...")')
 
-            # Choose selector
-            if element_id:
+            # Choose selector - prefer KMFK best_selector strategy
+            if best_selector:
+                if best_selector.startswith('//'):
+                    lines.append(f'element = wait.until(EC.presence_of_element_located((By.XPATH, "{best_selector}")))')
+                else:
+                    lines.append(f'element = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "{best_selector}")))')
+            elif element_id:
                 lines.append(f'element = wait.until(EC.presence_of_element_located((By.ID, "{element_id}")))')
             elif name:
                 lines.append(f'element = wait.until(EC.presence_of_element_located((By.NAME, "{name}")))')
-            elif best_selector:
-                lines.append(f'element = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "{best_selector}")))')
+            elif css_selector:
+                lines.append(f'element = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "{css_selector}")))')
             else:
                 lines.append('# WARNING: No reliable selector for input field')
 
@@ -281,11 +297,13 @@ class ScriptGenerator:
         elif event_type == 'select':
             target = interaction.get('target', {})
             payload = interaction.get('payload', {})
+            selectors = target.get('selectors', {})
 
-            # Get dropdown info
-            element_id = target.get('id')
-            name = target.get('name')
-            best_selector = target.get('bestSelector')
+            # Get dropdown info from nested selectors
+            element_id = selectors.get('id')
+            name = selectors.get('name')
+            best_selector = selectors.get('best_selector')
+            css_selector = selectors.get('css_selector')
 
             # Get selected option info
             selected_text = payload.get('selectedText', '')
@@ -295,13 +313,18 @@ class ScriptGenerator:
             lines.append(f"# Step {index + 1}: Select dropdown option")
             lines.append(f'print("Selecting: {selected_text}...")')
 
-            # Find dropdown element
-            if element_id:
+            # Find dropdown element - prefer KMFK best_selector strategy
+            if best_selector:
+                if best_selector.startswith('//'):
+                    lines.append(f'dropdown = wait.until(EC.presence_of_element_located((By.XPATH, "{best_selector}")))')
+                else:
+                    lines.append(f'dropdown = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "{best_selector}")))')
+            elif element_id:
                 lines.append(f'dropdown = wait.until(EC.presence_of_element_located((By.ID, "{element_id}")))')
             elif name:
                 lines.append(f'dropdown = wait.until(EC.presence_of_element_located((By.NAME, "{name}")))')
-            elif best_selector:
-                lines.append(f'dropdown = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "{best_selector}")))')
+            elif css_selector:
+                lines.append(f'dropdown = wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, "{css_selector}")))')
             else:
                 lines.append('# WARNING: No reliable selector for dropdown')
 

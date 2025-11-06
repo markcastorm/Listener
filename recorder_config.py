@@ -10,7 +10,7 @@ from datetime import datetime
 # =============================================================================
 # TARGET CONFIGURATION
 # =============================================================================
-TARGET_URL = "https://www.bancaditalia.it/compiti/operazioni-mef/risultati-aste/index.html"  # Change this to your target website
+TARGET_URL = "http://freesis.kofia.or.kr/"  # Change this to your target website
 HEADLESS_MODE = False  # Set to True to run browser in background
 DEBUG_MODE = True  # Enable detailed logging
 

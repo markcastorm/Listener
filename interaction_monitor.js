@@ -33,16 +33,68 @@
         };
     }
 
+    // KMFK-inspired: Detect UUIDs and avoid them
+    function isUUID(str) {
+        if (!str) return false;
+        // Match standard UUID pattern (8-4-4-4-12) or long hex strings (32+ chars)
+        return /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(str) ||
+               /^[a-f0-9]{32,}$/i.test(str);
+    }
+
+    /**
+     * Get sibling radio button labels for disambiguation (KMFK pattern)
+     * Returns array of labels for all radio buttons in the same group
+     */
+    function getRadioButtonSiblings(radioElement) {
+        const siblings = [];
+        const role = radioElement.getAttribute('role');
+
+        if (role === 'radio') {
+            // ARIA radio buttons - find siblings by aria-label or text content
+            const radioGroup = radioElement.closest('[role="radiogroup"]');
+            if (radioGroup) {
+                const allRadios = radioGroup.querySelectorAll('[role="radio"]');
+                allRadios.forEach(radio => {
+                    const label = radio.getAttribute('aria-label') || radio.textContent.trim();
+                    if (label) siblings.push(label);
+                });
+            }
+        } else if (radioElement.type === 'radio' && radioElement.name) {
+            // Native radio buttons - find siblings by name attribute
+            const allRadios = document.querySelectorAll(`input[type="radio"][name="${radioElement.name}"]`);
+            allRadios.forEach(radio => {
+                // Try to find associated label
+                let label = '';
+                if (radio.id) {
+                    const labelElement = document.querySelector(`label[for="${radio.id}"]`);
+                    if (labelElement) label = labelElement.textContent.trim();
+                }
+                if (!label) {
+                    // Check if radio is inside a label
+                    const parentLabel = radio.closest('label');
+                    if (parentLabel) label = parentLabel.textContent.trim();
+                }
+                if (!label && radio.value) label = radio.value;
+                if (label) siblings.push(label);
+            });
+        }
+
+        return siblings;
+    }
+
     function getCssSelector(el) {
         if (!(el instanceof Element)) return;
         const path = [];
         while (el.nodeType === Node.ELEMENT_NODE) {
             let selector = el.nodeName.toLowerCase();
-            if (el.id) {
+
+            // KMFK Strategy: Skip UUID IDs, but use stable IDs
+            if (el.id && !isUUID(el.id)) {
                 selector += '#' + el.id;
                 path.unshift(selector);
                 break;
             } else {
+                // Build path with nth-of-type (skip UUID IDs)
                 let sib = el, nth = 1;
                 while (sib = sib.previousElementSibling) {
                     if (sib.nodeName.toLowerCase() == selector)
@@ -58,25 +110,198 @@
     }
 
     function findBestSelector(el) {
-        // Smart selector that finds parent with ID if available
+        // KMFK-inspired: Prioritize stable attributes over brittle selectors
+
+        // Priority 1: data-itemid (most stable, app-specific identifier)
+        // CRITICAL: Check element AND parents (data-itemid often on parent!)
         let current = el;
         let depth = 0;
-        const maxDepth = 5; // Don't traverse too far up
+        const maxDepthForDataItemId = 3; // Check up to 3 levels
 
-        while (current && depth < maxDepth) {
-            if (current.id) {
-                return {
-                    primary: `#${current.id}`,
-                    tagWithId: `${current.tagName.toLowerCase()}#${current.id}`,
-                    isParent: depth > 0,
-                    depth: depth
-                };
+        while (current && depth < maxDepthForDataItemId) {
+            const dataItemId = current.getAttribute('data-itemid');
+            if (dataItemId) {
+                // Found data-itemid! This is the most stable selector
+                if (depth === 0) {
+                    // On the element itself
+                    return {
+                        primary: `//*[@data-itemid='${dataItemId}']`,
+                        tagWithId: null,
+                        isParent: false,
+                        depth: 0
+                    };
+                } else {
+                    // On a parent - need to combine with child selector
+                    // KMFK pattern: find parent by data-itemid, then find child by class+text
+                    const childText = el.textContent ? el.textContent.trim() : '';
+                    const childClass = el.getAttribute('class');
+                    if (childClass && childClass.includes('cl-text') && childText) {
+                        return {
+                            primary: `//*[@data-itemid='${dataItemId}']//*[@class='cl-text' and normalize-space()='${childText}']`,
+                            tagWithId: null,
+                            isParent: true,
+                            depth: depth
+                        };
+                    }
+                    // Fallback: just use the parent's data-itemid
+                    return {
+                        primary: `//*[@data-itemid='${dataItemId}']`,
+                        tagWithId: null,
+                        isParent: true,
+                        depth: depth
+                    };
+                }
             }
             current = current.parentElement;
             depth++;
         }
 
-        // Fallback to original element's selector
+        // Priority 2: title attribute (semantic, stable)
+        // CRITICAL: For combobox dropdowns, check PARENT for title (KMFK pattern)
+        const role = el.getAttribute('role');
+        const tagName = el.tagName.toLowerCase();
+        let title = el.getAttribute('title');
+
+        // Special handling for combobox dropdown text elements
+        if (!title && role !== 'combobox') {
+            // Check parent for title if current element has none
+            let parent = el.parentElement;
+            let parentDepth = 0;
+            while (parent && parentDepth < 2) {
+                const parentRole = parent.getAttribute('role');
+                const parentTitle = parent.getAttribute('title');
+                if (parentRole === 'combobox' && parentTitle) {
+                    // Found combobox parent with title - use KMFK pattern
+                    return {
+                        primary: `//*[@role='combobox'][@title='${parentTitle}']`,
+                        tagWithId: null,
+                        isParent: true,
+                        depth: parentDepth
+                    };
+                }
+                parent = parent.parentElement;
+                parentDepth++;
+            }
+        }
+
+        if (title && title.length > 0) {
+            // Combine with role for combobox (KMFK pattern)
+            if (role === 'combobox') {
+                return {
+                    primary: `//*[@role='combobox'][@title='${title}']`,
+                    tagWithId: null,
+                    isParent: false,
+                    depth: 0
+                };
+            }
+
+            // Combine with class for more specificity
+            const classAttr = el.getAttribute('class');
+            if (classAttr && classAttr.includes('cl-')) {
+                const stableClass = classAttr.split(' ').find(c => c.startsWith('cl-') && !isUUID(c));
+                if (stableClass) {
+                    return {
+                        primary: `//${tagName}[contains(@class, '${stableClass}')][@title='${title}']`,
+                        tagWithId: null,
+                        isParent: false,
+                        depth: 0
+                    };
+                }
+            }
+            return {
+                primary: `//${tagName}[@title='${title}']`,
+                tagWithId: null,
+                isParent: false,
+                depth: 0
+            };
+        }
+
+        // Priority 3: alt attribute (for images)
+        const alt = el.getAttribute('alt');
+        if (alt && tagName === 'img') {
+            return {
+                primary: `//img[@alt='${alt}']`,
+                tagWithId: null,
+                isParent: false,
+                depth: 0
+            };
+        }
+
+        // Priority 4: role + text content (ARIA-based, KMFK style with normalize-space)
+        const text = el.textContent ? el.textContent.trim() : '';
+        if (role && text && text.length > 0 && text.length < 50) {
+            // KMFK uses normalize-space() for robust text matching
+            return {
+                primary: `//*[@role='${role}' and normalize-space()='${text}']`,
+                tagWithId: null,
+                isParent: false,
+                depth: 0
+            };
+        }
+
+        // Priority 5: aria-label (stable semantic attribute)
+        const ariaLabel = el.getAttribute('aria-label');
+        if (ariaLabel) {
+            return {
+                primary: `//*[@aria-label='${ariaLabel}']`,
+                tagWithId: null,
+                isParent: false,
+                depth: 0
+            };
+        }
+
+        // Priority 6: Stable ID (non-UUID) in element or parent
+        current = el;
+        depth = 0;
+        const maxDepth = 3; // Reduced depth - prefer direct selectors
+        while (current && depth < maxDepth) {
+            if (current.id && !isUUID(current.id)) {
+                if (depth === 0) {
+                    return {
+                        primary: `#${current.id}`,
+                        tagWithId: `${current.tagName.toLowerCase()}#${current.id}`,
+                        isParent: false,
+                        depth: 0
+                    };
+                } else {
+                    // Parent has stable ID - use descendant selector
+                    return {
+                        primary: `#${current.id} ${tagName}`,
+                        tagWithId: null,
+                        isParent: true,
+                        depth: depth
+                    };
+                }
+            }
+            current = current.parentElement;
+            depth++;
+        }
+
+        // Priority 7: Stable class + text (like KMFK's cl-text strategy with normalize-space)
+        const classAttr = el.getAttribute('class');
+        if (classAttr && classAttr.includes('cl-') && text && text.length > 0 && text.length < 50) {
+            const stableClass = classAttr.split(' ').find(c => c.startsWith('cl-') && !isUUID(c));
+            if (stableClass) {
+                // KMFK pattern: exact class match + normalize-space for text
+                if (stableClass === 'cl-text' && text.length < 30) {
+                    // Special case: exact match for cl-text elements (like menu items)
+                    return {
+                        primary: `//${tagName}[@class='${stableClass}' and normalize-space()='${text}']`,
+                        tagWithId: null,
+                        isParent: false,
+                        depth: 0
+                    };
+                }
+                return {
+                    primary: `//${tagName}[contains(@class, '${stableClass}') and normalize-space()='${text}']`,
+                    tagWithId: null,
+                    isParent: false,
+                    depth: 0
+                };
+            }
+        }
+
+        // Fallback: CSS selector (may contain UUIDs but better than nothing)
         return {
             primary: getCssSelector(el),
             tagWithId: null,
@@ -109,25 +334,55 @@
             const target = event.target;
             const bestSelector = findBestSelector(target);
 
+            // KMFK-inspired: Generate multiple selector strategies
+            const cssSelector = getCssSelector(target);
+            const ariaLabel = target.getAttribute('aria-label');
+            const role = target.getAttribute('role');
+            const textContent = target.textContent ? target.textContent.trim().substring(0, 30) : '';
+
+            // Build bestSelector (ARIA/role-based XPath or CSS)
+            let bestSel = bestSelector.primary;
+            if (ariaLabel) {
+                bestSel = `[aria-label='${ariaLabel.replace(/'/g, "\\'")}']`;
+            } else if (role && textContent) {
+                bestSel = `//*[@role='${role}' and contains(text(), '${textContent.replace(/'/g, "\\'")}')]`;
+            } else if (target.id && !isUUID(target.id)) {
+                bestSel = `#${target.id}`;
+            }
+
+            // KMFK-inspired: Capture sibling labels for ARIA radio button disambiguation
+            const siblingLabels = (role === 'radio') ? getRadioButtonSiblings(target) : [];
+
+            // CRITICAL FIX: Match element_inspector.py structure with nested 'selectors' object
             recordInteraction({
                 type: 'click',
                 timestamp: new Date().toISOString(),
                 url: window.location.href,
                 target: {
-                    tagName: target.tagName,
-                    selector: getCssSelector(target),
-                    bestSelector: bestSelector.primary,
-                    bestSelectorIsParent: bestSelector.isParent,
-                    bestSelectorDepth: bestSelector.depth,
+                    tag_name: target.tagName.toLowerCase(),  // Match Python snake_case
                     text: target.innerText ? target.innerText.substring(0, 100) : '',
-                    id: target.id || null,
-                    className: target.className || null,
-                    href: target.href || null
+                    selectors: {  // NESTED OBJECT - matches log_writer.py expectations
+                        id: (target.id && !isUUID(target.id)) ? target.id : null,
+                        css_selector: cssSelector,
+                        xpath_relative: bestSel.startsWith('//') ? bestSel : null,
+                        css_by_id: (target.id && !isUUID(target.id)) ? `#${target.id}` : null,
+                        css_by_class: target.className ? `.${target.className.split(' ').join('.')}` : null,
+                        aria_label: ariaLabel || null,
+                        role: role || null,
+                        best_selector: bestSel  // KMFK multi-strategy selector
+                    },
+                    attributes: {
+                        href: target.href || null,
+                        class: target.className || null,
+                        role: role || null,
+                        'aria-label': ariaLabel || null
+                    }
                 },
                 payload: {
                     x: event.clientX,
                     y: event.clientY,
-                    button: event.button
+                    button: event.button,
+                    sibling_labels: siblingLabels.length > 0 ? siblingLabels : undefined  // KMFK disambiguation
                 }
             });
         },
@@ -137,19 +392,31 @@
 
             const target = event.target;
             const bestSelector = findBestSelector(target);
+            const cssSelector = getCssSelector(target);
 
+            // CRITICAL FIX: Match element_inspector.py structure
             recordInteraction({
                 type: 'input',
                 timestamp: new Date().toISOString(),
                 url: window.location.href,
                 target: {
-                    tagName: target.tagName,
-                    selector: getCssSelector(target),
-                    bestSelector: bestSelector.primary,
-                    id: target.id || null,
-                    name: target.name || null,
-                    placeholder: target.placeholder || null,
-                    inputType: target.type || null
+                    tag_name: target.tagName.toLowerCase(),
+                    text: target.value || '',
+                    selectors: {
+                        id: (target.id && !isUUID(target.id)) ? target.id : null,
+                        name: target.name || null,
+                        css_selector: cssSelector,
+                        xpath_relative: bestSelector.primary.startsWith('//') ? bestSelector.primary : null,
+                        css_by_id: (target.id && !isUUID(target.id)) ? `#${target.id}` : null,
+                        css_by_name: target.name ? `[name='${target.name}']` : null,
+                        placeholder: target.placeholder || null,
+                        best_selector: bestSelector.primary
+                    },
+                    attributes: {
+                        type: target.type || null,
+                        placeholder: target.placeholder || null,
+                        name: target.name || null
+                    }
                 },
                 payload: {
                     value: target.value,
@@ -163,6 +430,7 @@
 
             const target = event.target;
             const bestSelector = findBestSelector(target);
+            const cssSelector = getCssSelector(target);
 
             // Handle SELECT dropdown changes
             if (target.tagName === 'SELECT') {
@@ -173,16 +441,26 @@
                     index: opt.index
                 }));
 
+                // CRITICAL FIX: Match element_inspector.py structure
                 recordInteraction({
                     type: 'select',
                     timestamp: new Date().toISOString(),
                     url: window.location.href,
                     target: {
-                        tagName: target.tagName,
-                        selector: getCssSelector(target),
-                        bestSelector: bestSelector.primary,
-                        id: target.id || null,
-                        name: target.name || null
+                        tag_name: target.tagName.toLowerCase(),
+                        text: selectedOption ? selectedOption.text : '',
+                        selectors: {
+                            id: (target.id && !isUUID(target.id)) ? target.id : null,
+                            name: target.name || null,
+                            css_selector: cssSelector,
+                            xpath_relative: bestSelector.primary.startsWith('//') ? bestSelector.primary : null,
+                            css_by_id: (target.id && !isUUID(target.id)) ? `#${target.id}` : null,
+                            css_by_name: target.name ? `[name='${target.name}']` : null,
+                            best_selector: bestSelector.primary
+                        },
+                        attributes: {
+                            name: target.name || null
+                        }
                     },
                     payload: {
                         selectedValue: selectedOption ? selectedOption.value : null,
@@ -195,33 +473,55 @@
             }
             // Handle checkbox/radio changes
             else if (target.type === 'checkbox' || target.type === 'radio') {
+                // KMFK-inspired: Capture sibling labels for radio button disambiguation
+                const siblingLabels = target.type === 'radio' ? getRadioButtonSiblings(target) : [];
+
+                // CRITICAL FIX: Match element_inspector.py structure
                 recordInteraction({
                     type: 'change',
                     timestamp: new Date().toISOString(),
                     url: window.location.href,
                     target: {
-                        tagName: target.tagName,
-                        selector: getCssSelector(target),
-                        bestSelector: bestSelector.primary,
-                        id: target.id || null,
-                        name: target.name || null,
-                        inputType: target.type
+                        tag_name: target.tagName.toLowerCase(),
+                        text: target.value || '',
+                        selectors: {
+                            id: (target.id && !isUUID(target.id)) ? target.id : null,
+                            name: target.name || null,
+                            css_selector: cssSelector,
+                            xpath_relative: bestSelector.primary.startsWith('//') ? bestSelector.primary : null,
+                            css_by_id: (target.id && !isUUID(target.id)) ? `#${target.id}` : null,
+                            css_by_name: target.name ? `[name='${target.name}']` : null,
+                            type: target.type,
+                            best_selector: bestSelector.primary
+                        },
+                        attributes: {
+                            type: target.type,
+                            name: target.name || null
+                        }
                     },
                     payload: {
                         checked: target.checked,
-                        value: target.value
+                        value: target.value,
+                        sibling_labels: siblingLabels  // KMFK disambiguation
                     }
                 });
             }
         },
 
         scroll: throttle((event) => {
+            // CRITICAL FIX: Match element_inspector.py structure (minimal for window scroll)
             recordInteraction({
                 type: 'scroll',
                 timestamp: new Date().toISOString(),
                 url: window.location.href,
                 target: {
-                    tagName: 'window'
+                    tag_name: 'window',
+                    text: '',
+                    selectors: {
+                        id: null,
+                        css_selector: null,
+                        xpath_relative: null
+                    }
                 },
                 payload: {
                     scrollX: window.scrollX,
@@ -232,14 +532,32 @@
 
         mouseover: debounce((event) => {
             const target = event.target;
+            const cssSelector = getCssSelector(target);
+            const bestSelector = findBestSelector(target);
+            const ariaLabel = target.getAttribute('aria-label');
+            const role = target.getAttribute('role');
+
+            // CRITICAL FIX: Match element_inspector.py structure
             recordInteraction({
                 type: 'hover',
                 timestamp: new Date().toISOString(),
                 url: window.location.href,
                 target: {
-                    tagName: target.tagName,
-                    selector: getCssSelector(target),
-                    text: target.innerText ? target.innerText.substring(0, 100) : ''
+                    tag_name: target.tagName ? target.tagName.toLowerCase() : null,
+                    text: target.innerText ? target.innerText.substring(0, 100) : '',
+                    selectors: {
+                        id: (target.id && !isUUID(target.id)) ? target.id : null,
+                        css_selector: cssSelector,
+                        xpath_relative: bestSelector.primary.startsWith('//') ? bestSelector.primary : null,
+                        css_by_id: (target.id && !isUUID(target.id)) ? `#${target.id}` : null,
+                        aria_label: ariaLabel || null,
+                        role: role || null,
+                        best_selector: bestSelector.primary
+                    },
+                    attributes: {
+                        role: role || null,
+                        'aria-label': ariaLabel || null
+                    }
                 },
                 payload: {}  // Empty payload for hover events
             });
@@ -391,21 +709,38 @@
             }));
         }
 
+        // CRITICAL FIX: Match element_inspector.py structure with nested selectors
+        const buttonBestSelector = findBestSelector(activeCustomDropdown.button);
+        const optionBestSelector = findBestSelector(option);
+        const buttonTitle = activeCustomDropdown.button.getAttribute('title');
+        const buttonAriaLabel = activeCustomDropdown.button.getAttribute('aria-label');
+
         recordInteraction({
             type: 'custom_dropdown_select',
             timestamp: new Date().toISOString(),
             url: window.location.href,
             target: {
-                tagName: activeCustomDropdown.button.tagName,
-                selector: getCssSelector(activeCustomDropdown.button),
-                bestSelector: activeCustomDropdown.buttonSelector,
-                id: activeCustomDropdown.button.id || null,
-                role: 'combobox'
+                tag_name: activeCustomDropdown.button.tagName.toLowerCase(),
+                text: selectedOptionText,
+                selectors: {
+                    id: (activeCustomDropdown.button.id && !isUUID(activeCustomDropdown.button.id)) ? activeCustomDropdown.button.id : null,
+                    css_selector: getCssSelector(activeCustomDropdown.button),
+                    best_selector: buttonBestSelector.primary,
+                    title: buttonTitle,
+                    aria_label: buttonAriaLabel,
+                    role: 'combobox'
+                },
+                attributes: {
+                    role: 'combobox',
+                    title: buttonTitle,
+                    'aria-label': buttonAriaLabel
+                }
             },
             payload: {
-                dropdownButtonSelector: activeCustomDropdown.buttonSelector,
+                dropdownButtonSelector: buttonBestSelector.primary,
                 selectedOptionText: selectedOptionText,
-                selectedOptionSelector: selectedOptionSelector,
+                selectedOptionSelector: optionBestSelector.primary,
+                selectedOptionCssSelector: getCssSelector(option),
                 availableOptions: availableOptions,
                 optionsCount: availableOptions.length
             }
@@ -449,14 +784,39 @@
     function handleDropdownInteraction(event) {
         const target = event.target;
 
-        // Use closest() to find the relevant element
-        const combobox = target.closest('[role="combobox"]');
-        const option = target.closest('[role="option"]');
+        // KMFK Strategy: Search aggressively for custom dropdowns (not just exact role matches)
+        const combobox = target.closest('[role="combobox"]') ||
+                         target.closest('[aria-haspopup="listbox"]') ||
+                         target.closest('div[class*="combobox"]') ||
+                         target.closest('div[class*="dropdown"]') ||
+                         target.closest('div[class*="select"]');
+
+        const option = target.closest('[role="option"]') ||
+                       target.closest('li[class*="option"]') ||
+                       target.closest('div[class*="option"]');
+
+        // Check if we're clicking inside a listbox (option selection without tracking button)
+        const listbox = target.closest('[role="listbox"]');
 
         if (combobox) {
             handleComboboxClick(combobox);
-        } else if (option && activeCustomDropdown) {
+        } else if (option && (activeCustomDropdown || listbox)) {
             handleOptionClick(option);
+        } else if (listbox && !activeCustomDropdown) {
+            // User clicked option before clicking button - infer dropdown context (KMFK-inspired)
+            console.warn('[Recorder] Option clicked without tracking combobox - trying to infer');
+            const listboxId = listbox.id;
+            if (listboxId) {
+                const relatedCombobox = document.querySelector(`[aria-controls="${listboxId}"]`);
+                if (relatedCombobox) {
+                    activeCustomDropdown = {
+                        button: relatedCombobox,
+                        buttonSelector: getCssSelector(relatedCombobox),
+                        observer: null
+                    };
+                    handleOptionClick(option);
+                }
+            }
         }
     }
 

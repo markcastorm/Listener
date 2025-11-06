@@ -12,6 +12,14 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, NoSuchElementException
 import undetected_chromedriver as uc
 
+# KMFK-inspired: Add selenium-stealth for enhanced anti-detection
+try:
+    from selenium_stealth import stealth
+    STEALTH_AVAILABLE = True
+except ImportError:
+    STEALTH_AVAILABLE = False
+    print("[WARNING] selenium-stealth not available. Install with: pip install selenium-stealth")
+
 from element_inspector import ElementInspector
 from performance_tracker import PerformanceTracker
 from log_writer import LogWriter
@@ -99,6 +107,51 @@ class InteractionRecorder:
 
         driver = uc.Chrome(options=options)
         driver.implicitly_wait(self.config.IMPLICIT_WAIT)
+
+        # KMFK-inspired: Apply selenium-stealth for enhanced anti-detection
+        if STEALTH_AVAILABLE:
+            try:
+                print("[INFO] Applying selenium-stealth configuration (KMFK-inspired)...")
+                stealth(driver,
+                    languages=["en-US", "en"],
+                    vendor="Google Inc.",
+                    platform="Win32",
+                    webgl_vendor="Intel Inc.",
+                    renderer="Intel Iris OpenGL Engine",
+                    fix_hairline=True,
+                )
+                print("[OK] Selenium-stealth applied")
+            except Exception as e:
+                print(f"[WARNING] Could not apply selenium-stealth: {e}")
+
+        # KMFK-inspired: Inject JavaScript to hide automation traces
+        try:
+            driver.execute_script("""
+                // Delete webdriver property from navigator
+                delete navigator.__proto__.webdriver;
+                Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
+
+                // Mock plugins to look like a real browser
+                Object.defineProperty(navigator, 'plugins', {
+                    get: () => [1, 2, 3, 4, 5]
+                });
+
+                // Mock languages
+                Object.defineProperty(navigator, 'languages', {
+                    get: () => ['en-US', 'en']
+                });
+
+                // Mock chrome object
+                window.chrome = {
+                    runtime: {},
+                    loadTimes: function() {},
+                    csi: function() {},
+                    app: {}
+                };
+            """)
+            print("[OK] Enhanced anti-detection JavaScript applied (KMFK-inspired)")
+        except Exception as e:
+            print(f"[WARNING] Could not apply JS anti-detection: {e}")
 
         # Inject persistent interaction monitor via CDP
         self._inject_persistent_interaction_monitor(driver)
@@ -457,21 +510,103 @@ class InteractionRecorder:
             pass
 
     def _handle_click_event(self, event):
-        """Handle a click event from JavaScript."""
+        """Handle a click event from JavaScript - KMFK-inspired with multi-strategy retry"""
         try:
-            target_selector = event['target']['selector']
-            element = self.driver.find_element(By.CSS_SELECTOR, target_selector)
-            self.capture_click(element)
+            # KMFK Strategy: Try multiple selector strategies instead of failing
+            target = event['target']
+            selectors = target.get('selectors', {})  # NEW: Access nested selectors object
+            element = None
+
+            # Strategy 1: Try best_selector (ARIA/role-based from improved JS)
+            best_selector = selectors.get('best_selector')
+            if best_selector:
+                try:
+                    if best_selector.startswith('//'):
+                        element = self.driver.find_element(By.XPATH, best_selector)
+                    else:
+                        element = self.driver.find_element(By.CSS_SELECTOR, best_selector)
+                    print(f"[DEBUG] Found element using best_selector: {best_selector[:50]}")
+                except Exception:
+                    pass
+
+            # Strategy 2: Try text content (like KMFK's normalize-space() approach)
+            if not element and target.get('text'):
+                try:
+                    text = target['text'][:50].strip()
+                    if text and len(text) > 2:  # Avoid generic text
+                        element = self.driver.find_element(By.XPATH, f"//*[contains(text(), '{text}')]")
+                        print(f"[DEBUG] Found element using text: {text[:30]}")
+                except Exception:
+                    pass
+
+            # Strategy 3: Try css_selector (stable CSS without UUIDs)
+            css_selector = selectors.get('css_selector')
+            if not element and css_selector:
+                try:
+                    element = self.driver.find_element(By.CSS_SELECTOR, css_selector)
+                    print(f"[DEBUG] Found element using css_selector")
+                except Exception:
+                    pass
+
+            # Strategy 4: Try xpath_relative
+            xpath_relative = selectors.get('xpath_relative')
+            if not element and xpath_relative:
+                try:
+                    element = self.driver.find_element(By.XPATH, xpath_relative)
+                    print(f"[DEBUG] Found element using xpath_relative")
+                except Exception:
+                    pass
+
+            if element:
+                self.capture_click(element)
+            else:
+                raise Exception("Could not locate element with any strategy")
+
         except Exception as e:
-            print(f"[WARNING] Could not process click event: {e}")
+            # CRITICAL FIX: Log the click anyway using JavaScript data (don't discard!)
+            print(f"[WARNING] Could not re-query click element: {e}")
+            print(f"[INFO] Logging click event anyway using original JavaScript data")
+
+            # Create log entry directly from JavaScript event data
+            try:
+                interaction = self.logger.log_interaction(
+                    self.config.EVENT_TYPES['CLICK'],
+                    event['target'],
+                    event.get('payload', {})
+                )
+                self.logger.print_live_interaction(interaction)
+                self.interaction_count += 1
+                print(f"[OK] Click logged successfully (synthetic)")
+            except Exception as log_error:
+                print(f"[ERROR] Failed to log click synthetically: {log_error}")
 
     def _handle_input_event(self, event):
         """Handle an input event from JavaScript."""
         try:
-            target_selector = event['target']['selector']
-            element = self.driver.find_element(By.CSS_SELECTOR, target_selector)
-            value = event['payload']['value']
-            self.capture_input(element, value)
+            target = event['target']
+            selectors = target.get('selectors', {})
+            element = None
+
+            # Try best_selector first
+            best_selector = selectors.get('best_selector')
+            if best_selector:
+                try:
+                    if best_selector.startswith('//'):
+                        element = self.driver.find_element(By.XPATH, best_selector)
+                    else:
+                        element = self.driver.find_element(By.CSS_SELECTOR, best_selector)
+                except Exception:
+                    pass
+
+            # Fallback to css_selector
+            if not element:
+                css_selector = selectors.get('css_selector')
+                if css_selector:
+                    element = self.driver.find_element(By.CSS_SELECTOR, css_selector)
+
+            if element:
+                value = event['payload']['value']
+                self.capture_input(element, value)
         except Exception as e:
             print(f"[WARNING] Could not process input event: {e}")
 
